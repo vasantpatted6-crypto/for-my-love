@@ -1,0 +1,2887 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+<meta name="description" content="A handcrafted interactive love greeting letter with romantic background melodies and personalized choices." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="ನಿನಗಾಗಿ ಪ್ರೀತಿಯ ಪತ್ರ • A Letter For You ♥" />
+<meta property="og:description" content="ಒಂದು ಸಣ್ಣ ಹೃದಯದ ಪತ್ರ… ನಿನ್ನ ಇಷ್ಟದ ರಾಗವನ್ನು ಆರಿಸಿ, ಮೊಹರು ಒಡೆದು ತೆರೆಯಿರಿ." />
+<meta name="theme-color" content="#b84a62" />
+<title>ನಿನಗಾಗಿ ಪ್ರೀತಿಯ ಪತ್ರ • A Letter For You</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* ── Theme Palettes (selectable by her!) ── */
+  body[data-theme="rose"] {
+    --bg-base: #fbf4ee;
+    --bg-grad-a: #fdf8f4;
+    --bg-grad-b: #f3dfd8;
+    --surface: rgba(255, 252, 249, 0.86);
+    --surface-solid: #fffcf9;
+    --surface-soft: rgba(196, 108, 122, 0.08);
+    --border: rgba(146, 88, 97, 0.22);
+    --border-strong: rgba(146, 88, 97, 0.42);
+    --ink: #351822;
+    --ink-soft: #6d4753;
+    --ink-muted: #8b6872;
+    --accent: #b84a62;
+    --accent-hover: #9d3a50;
+    --accent-contrast: #fffaf8;
+    --gold: #a98140;
+    --gold-soft: rgba(169, 129, 64, 0.16);
+    --petal-1: rgba(226, 146, 160, 0.55);
+    --petal-2: rgba(242, 192, 190, 0.5);
+    --petal-3: rgba(212, 175, 118, 0.4);
+    --shadow: 0 22px 60px rgba(74, 29, 44, 0.11);
+    --shadow-sm: 0 8px 24px rgba(74, 29, 44, 0.08);
+    --env-body: #f7ece4;
+    --env-flap: #efe0d5;
+    --env-inner: #e6d1c3;
+    --seal-a: #a9324b;
+    --seal-b: #791d32;
+    --ticket-bg: #fffaf3;
+  }
+
+  body[data-theme="velvet"] {
+    --bg-base: #1b1014;
+    --bg-grad-a: #24151b;
+    --bg-grad-b: #140b0f;
+    --surface: rgba(42, 24, 31, 0.84);
+    --surface-solid: #2b1820;
+    --surface-soft: rgba(218, 152, 134, 0.11);
+    --border: rgba(224, 175, 150, 0.22);
+    --border-strong: rgba(224, 175, 150, 0.45);
+    --ink: #f8ede6;
+    --ink-soft: #d9bfb5;
+    --ink-muted: #b0938a;
+    --accent: #d98276;
+    --accent-hover: #e4978c;
+    --accent-contrast: #1e0f14;
+    --gold: #dfb272;
+    --gold-soft: rgba(223, 178, 114, 0.16);
+    --petal-1: rgba(217, 130, 118, 0.36);
+    --petal-2: rgba(223, 178, 114, 0.28);
+    --petal-3: rgba(188, 112, 122, 0.28);
+    --shadow: 0 24px 70px rgba(0, 0, 0, 0.48);
+    --shadow-sm: 0 10px 28px rgba(0, 0, 0, 0.36);
+    --env-body: #321d26;
+    --env-flap: #3c232d;
+    --env-inner: #24131a;
+    --seal-a: #c65d5c;
+    --seal-b: #8a2c33;
+    --ticket-bg: #26161c;
+  }
+
+  body[data-theme="moonlight"] {
+    --bg-base: #101b25;
+    --bg-grad-a: #162634;
+    --bg-grad-b: #0b131b;
+    --surface: rgba(22, 37, 50, 0.84);
+    --surface-solid: #182938;
+    --surface-soft: rgba(145, 189, 184, 0.11);
+    --border: rgba(206, 194, 165, 0.22);
+    --border-strong: rgba(206, 194, 165, 0.44);
+    --ink: #f1f4f6;
+    --ink-soft: #c7d4dc;
+    --ink-muted: #93a7b4;
+    --accent: #d4b982;
+    --accent-hover: #e2caa0;
+    --accent-contrast: #101b25;
+    --gold: #8cbeb8;
+    --gold-soft: rgba(140, 190, 184, 0.16);
+    --petal-1: rgba(232, 236, 238, 0.32);
+    --petal-2: rgba(212, 185, 130, 0.26);
+    --petal-3: rgba(140, 190, 184, 0.28);
+    --shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+    --shadow-sm: 0 10px 28px rgba(0, 0, 0, 0.34);
+    --env-body: #1f3344;
+    --env-flap: #263d51;
+    --env-inner: #152431;
+    --seal-a: #c6a56b;
+    --seal-b: #8d713d;
+    --ticket-bg: #152432;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Noto Sans Kannada", "Nirmala UI", "Tunga", "Kohinoor Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at 18% 12%, var(--bg-grad-a) 0%, var(--bg-base) 52%, var(--bg-grad-b) 100%);
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.7;
+    overflow-x: hidden;
+    transition: background 0.6s ease, color 0.5s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .serif {
+    font-family: "Georgia", "Palatino Linotype", "Book Antiqua", "Noto Serif Kannada", "Nirmala UI", serif;
+  }
+
+  /* Subtle paper grain overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.03;
+    background-image: radial-gradient(var(--ink) 0.65px, transparent 0.65px);
+    background-size: 4px 4px;
+  }
+
+  #ambientCanvas, #burstCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  #ambientCanvas { z-index: 0; }
+  #burstCanvas { z-index: 60; }
+
+  /* ── Top Minimal Control Bar ── */
+  .topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    pointer-events: none;
+  }
+  .topbar > * {
+    pointer-events: auto;
+  }
+  .pill-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-sm);
+  }
+  .pill-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .pill-btn:hover {
+    color: var(--ink);
+    background: var(--surface-soft);
+  }
+  .pill-btn.active {
+    background: var(--accent);
+    color: var(--accent-contrast);
+  }
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+  .theme-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.65);
+    display: inline-block;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+  .theme-dot.rose { background: linear-gradient(135deg, #fbeee8, #c2596f); }
+  .theme-dot.velvet { background: linear-gradient(135deg, #2a151d, #d98276); }
+  .theme-dot.moonlight { background: linear-gradient(135deg, #101b25, #d4b982); }
+  .pill-btn.theme-active {
+    background: var(--surface-soft);
+    box-shadow: inset 0 0 0 1.5px var(--accent);
+  }
+
+  /* ── Opening Envelope Curtain ── */
+  .envelope-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 72px 20px 32px;
+    background: radial-gradient(circle at 50% 35%, var(--bg-grad-a) 0%, var(--bg-base) 65%, var(--bg-grad-b) 100%);
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s;
+  }
+  .envelope-stage.opened {
+    opacity: 0;
+    transform: scale(1.06);
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .stage-kicker {
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+    text-align: center;
+    font-weight: 600;
+  }
+  .stage-title {
+    font-size: clamp(24px, 5vw, 38px);
+    font-weight: 700;
+    text-align: center;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .stage-subtitle {
+    font-size: 14px;
+    color: var(--ink-soft);
+    text-align: center;
+    max-width: 420px;
+    margin-bottom: 28px;
+  }
+
+  .envelope-wrap {
+    position: relative;
+    width: min(340px, 86vw);
+    aspect-ratio: 1.52 / 1;
+    cursor: pointer;
+    perspective: 1100px;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    background: none;
+    border: none;
+    padding: 0;
+  }
+  .envelope-wrap:hover {
+    transform: translateY(-6px) scale(1.015);
+  }
+  .envelope-wrap:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 8px;
+    border-radius: 12px;
+  }
+
+  .env-shadow {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    bottom: -16px;
+    height: 22px;
+    background: radial-gradient(ellipse at center, rgba(60, 20, 35, 0.24) 0%, transparent 72%);
+    border-radius: 50%;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+  }
+  .envelope-wrap:hover .env-shadow {
+    transform: scale(1.06);
+    opacity: 0.7;
+  }
+
+  .env-back {
+    position: absolute;
+    inset: 0;
+    background: var(--env-inner);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .env-letter-peek {
+    position: absolute;
+    left: 7%;
+    right: 7%;
+    top: 12%;
+    bottom: 8%;
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: var(--accent);
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 2;
+    padding: 12px;
+    text-align: center;
+  }
+  .env-letter-peek span {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  .env-front {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: 12px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .env-front svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .env-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    transform-origin: top center;
+    transition: transform 0.7s cubic-bezier(0.32, 0.72, 0, 1);
+    z-index: 4;
+    pointer-events: none;
+  }
+  .env-flap svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.08));
+  }
+
+  .wax-seal {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 30%, var(--seal-a), var(--seal-b));
+    box-shadow: 0 8px 22px rgba(80, 15, 30, 0.38), inset 0 2px 4px rgba(255,255,255,0.28), inset 0 -3px 6px rgba(0,0,0,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    animation: sealPulse 2.8s ease-in-out infinite;
+  }
+  .wax-seal::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 240, 230, 0.32);
+  }
+  .wax-seal svg {
+    width: 26px;
+    height: 26px;
+    fill: #fff2ec;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.25));
+  }
+
+  @keyframes sealPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.06); }
+  }
+
+  .envelope-wrap.opening .wax-seal {
+    animation: none;
+    transform: translate(-50%, -50%) scale(0.4) rotate(-18deg);
+    opacity: 0;
+  }
+  .envelope-wrap.opening .env-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+  }
+  .envelope-wrap.opening .env-letter-peek {
+    transform: translateY(-48%);
+  }
+
+  .stage-tune-picker {
+    margin-top: 34px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    max-width: 520px;
+    width: 100%;
+  }
+  .stage-tune-label {
+    font-size: 12px;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+    font-weight: 600;
+  }
+  .tune-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .tune-chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tune-chip:hover {
+    border-color: var(--border-strong);
+    color: var(--ink);
+  }
+  .tune-chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  .open-cta {
+    margin-top: 18px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    animation: floatY 2.6s ease-in-out infinite;
+  }
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  /* ── Main Content Container ── */
+  .page {
+    position: relative;
+    z-index: 5;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 82px 18px 124px;
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.9s ease 0.15s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+  }
+  .page.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── Stationery Card ── */
+  .letter-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: clamp(28px, 5vw, 56px) clamp(22px, 5vw, 54px);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    overflow: hidden;
+  }
+  .letter-card::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid var(--gold-soft);
+    border-radius: 15px;
+    pointer-events: none;
+  }
+  .corner-ornament {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    color: var(--gold);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .corner-tl { top: 16px; left: 16px; }
+  .corner-tr { top: 16px; right: 16px; transform: scaleX(-1); }
+  .corner-bl { bottom: 16px; left: 16px; transform: scaleY(-1); }
+  .corner-br { bottom: 16px; right: 16px; transform: scale(-1); }
+
+  .letter-date-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .days-counter {
+    background: var(--gold-soft);
+    color: var(--ink);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    text-transform: none;
+  }
+
+  .hero-salutation {
+    font-size: 15px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .hero-title {
+    font-size: clamp(28px, 5.2vw, 44px);
+    font-weight: 700;
+    line-height: 1.28;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: var(--ink-muted);
+    font-style: italic;
+    margin-bottom: 24px;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 22px 0;
+    color: var(--gold);
+  }
+  .divider::before, .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+  }
+
+  .letter-body p {
+    font-size: clamp(15px, 2.3vw, 17px);
+    line-height: 1.9;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .letter-body .alt-lang {
+    display: block;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink-muted);
+    font-style: italic;
+    margin-top: 4px;
+  }
+  .custom-note-box {
+    margin: 18px 0;
+    padding: 14px 18px;
+    border-left: 3px solid var(--accent);
+    background: var(--surface-soft);
+    border-radius: 0 12px 12px 0;
+    color: var(--ink);
+    font-size: 15px;
+    font-style: italic;
+  }
+  .letter-signature {
+    margin-top: 26px;
+    text-align: right;
+  }
+  .letter-signature .sign-label {
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .letter-signature .sign-name {
+    font-size: clamp(22px, 4vw, 28px);
+    font-weight: 700;
+    color: var(--accent);
+    margin-top: 2px;
+  }
+
+  /* ── Section Layout ── */
+  .section {
+    margin-top: 44px;
+    scroll-margin-top: 76px;
+  }
+  .section-head {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+  .section-eyebrow {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .section-desc {
+    font-size: 14px;
+    color: var(--ink-muted);
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  /* ── Music Lounge ("Ayke Avalige") ── */
+  .music-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .music-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .now-playing {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .play-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 8px 20px rgba(184, 74, 98, 0.28);
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .play-circle:hover {
+    background: var(--accent-hover);
+    transform: scale(1.06);
+  }
+  .track-meta {
+    min-width: 0;
+  }
+  .track-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .track-sub {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .viz-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  #vizCanvas {
+    width: 140px;
+    height: 36px;
+    display: block;
+  }
+  .vol-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-muted);
+    font-size: 12px;
+  }
+  .vol-control input[type="range"] {
+    width: 82px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .track-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+  }
+  .track-card {
+    border: 1px solid var(--border);
+    background: var(--surface-solid);
+    border-radius: 14px;
+    padding: 13px 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    color: var(--ink);
+    font-family: inherit;
+  }
+  .track-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+  .track-card.active {
+    border-color: var(--accent);
+    background: var(--surface-soft);
+  }
+  .track-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--gold-soft);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+  .track-card.active .track-badge {
+    background: var(--accent);
+    color: var(--accent-contrast);
+  }
+  .track-card-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 2px;
+  }
+  .track-card-desc {
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.4;
+  }
+
+  .upload-song-row {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .upload-btn {
+    border: 1px dashed var(--border-strong);
+    background: transparent;
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+  }
+  .upload-btn:hover {
+    background: var(--surface-soft);
+    border-color: var(--accent);
+  }
+
+  /* ── Reasons Flip Cards ── */
+  .reasons-progress {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .flip-card {
+    perspective: 1000px;
+    height: 162px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-align: center;
+    font-family: inherit;
+  }
+  .flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+  }
+  .flip-card.flipped .flip-inner {
+    transform: rotateY(180deg);
+  }
+  .flip-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .flip-front {
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .flip-front:hover {
+    border-color: var(--accent);
+  }
+  .flip-num {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .flip-front-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .flip-hint {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .flip-back {
+    background: var(--surface-solid);
+    border-color: var(--accent);
+    transform: rotateY(180deg);
+    color: var(--ink);
+  }
+  .flip-back p {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .flip-back .back-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  /* ── Her Choice Section ("Ayke Avalige Bidu") ── */
+  .choice-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px 22px;
+    box-shadow: var(--shadow-sm);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .choice-group + .choice-group {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .choice-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .choice-label small {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+  .choice-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+  .choice-pill {
+    border: 1px solid var(--border);
+    background: var(--surface-solid);
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .choice-pill:hover {
+    border-color: var(--border-strong);
+    color: var(--ink);
+    transform: translateY(-1px);
+  }
+  .choice-pill.selected {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-contrast);
+    box-shadow: 0 6px 16px rgba(184, 74, 98, 0.24);
+  }
+
+  /* ── Generated Promise Ticket ── */
+  .ticket {
+    margin-top: 24px;
+    background: var(--ticket-bg);
+    border: 1.5px dashed var(--gold);
+    border-radius: 18px;
+    padding: 22px;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+  .ticket-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .ticket-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .ticket-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .ticket-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    font-size: 13px;
+  }
+  .ticket-item strong {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-bottom: 2px;
+  }
+  .ticket-item span {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .ticket-actions {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 11px 22px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-contrast);
+    box-shadow: 0 10px 24px rgba(184, 74, 98, 0.28);
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+  }
+  .btn-secondary {
+    background: var(--surface-solid);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .btn-secondary:hover {
+    background: var(--surface-soft);
+    border-color: var(--accent);
+  }
+  .btn-sm {
+    font-size: 12.5px;
+    padding: 8px 16px;
+  }
+
+  /* ── Finale Vow Card ── */
+  .finale-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: clamp(28px, 5vw, 44px) 22px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .finale-heart {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: var(--surface-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    animation: heartBeat 2.1s ease-in-out infinite;
+  }
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.14); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.09); }
+    60% { transform: scale(1); }
+  }
+  .finale-q {
+    font-size: clamp(22px, 4.5vw, 32px);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.32;
+  }
+  .finale-sub {
+    font-size: 14.5px;
+    color: var(--ink-muted);
+    max-width: 480px;
+    margin: 0 auto 24px;
+  }
+  .finale-btns {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .finale-response {
+    margin-top: 22px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: var(--surface-soft);
+    border: 1px solid var(--accent);
+    color: var(--ink);
+    display: none;
+    animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .finale-response.show { display: block; }
+  .finale-response h3 {
+    font-size: 20px;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .finale-response p {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Floating Mini Audio Dock (bottom-right) ── */
+  .mini-player {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 12px 6px 6px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    max-width: calc(100vw - 32px);
+  }
+  .mini-player.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .mini-play {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .mini-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 155px;
+  }
+  .mini-next {
+    border: none;
+    background: var(--surface-soft);
+    color: var(--ink-soft);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .mini-next:hover { color: var(--accent); }
+
+  /* ── Customize Modal ── */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    background: rgba(15, 8, 12, 0.52);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  .modal-backdrop.open {
+    display: flex;
+  }
+  .modal-card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--surface-solid);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    color: var(--ink);
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .modal-head h2 {
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .field {
+    margin-bottom: 13px;
+  }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-bottom: 5px;
+  }
+  .field input, .field textarea {
+    width: 100%;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-base);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    padding: 9px 12px;
+    border-radius: 10px;
+  }
+  .field textarea {
+    min-height: 76px;
+    resize: vertical;
+  }
+  .field input:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  /* ── Toast ── */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 72px;
+    transform: translateX(-50%) translateY(16px);
+    z-index: 80;
+    background: var(--ink);
+    color: var(--bg-base);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 999px;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    max-width: calc(100vw - 32px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 560px) {
+    .topbar { padding: 10px 10px; }
+    .pill-btn { padding: 5px 8px; font-size: 12px; }
+    .viz-wrap { width: 100%; justify-content: space-between; }
+    #vizCanvas { width: 120px; }
+    .mini-label { max-width: 112px; }
+    .letter-card::before { inset: 8px; }
+    .corner-ornament { width: 32px; height: 32px; }
+    .corner-tl { top: 12px; left: 12px; }
+    .corner-tr { top: 12px; right: 12px; }
+    .corner-bl { bottom: 12px; left: 12px; }
+    .corner-br { bottom: 12px; right: 12px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.15s !important;
+    }
+  }
+</style>
+</head>
+<body data-theme="rose">
+
+<canvas id="ambientCanvas" aria-hidden="true"></canvas>
+<canvas id="burstCanvas" aria-hidden="true"></canvas>
+
+<!-- Top Floating Controls -->
+<header class="topbar" aria-label="Page controls">
+  <div class="pill-bar" role="group" aria-label="Language selector">
+    <button class="pill-btn active" data-lang="both" title="Kannada and English">ಕ + EN</button>
+    <button class="pill-btn" data-lang="kn" title="Kannada only">ಕನ್ನಡ</button>
+    <button class="pill-btn" data-lang="en" title="English only">English</button>
+  </div>
+
+  <div class="pill-bar" role="group" aria-label="Theme and personalize">
+    <button class="pill-btn icon-btn theme-active" data-set-theme="rose" title="Rose Ivory" aria-label="Rose Ivory theme"><span class="theme-dot rose"></span></button>
+    <button class="pill-btn icon-btn" data-set-theme="velvet" title="Candlelight Velvet" aria-label="Candlelight Velvet theme"><span class="theme-dot velvet"></span></button>
+    <button class="pill-btn icon-btn" data-set-theme="moonlight" title="Moonlight Jasmine" aria-label="Moonlight Jasmine theme"><span class="theme-dot moonlight"></span></button>
+    <button class="pill-btn icon-btn" id="openEditBtn" title="Edit names & message" aria-label="Personalize letter">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- Stage 1: Sealed Wax Envelope Curtain -->
+<section class="envelope-stage" id="envelopeStage" aria-label="Open love letter">
+  <div class="stage-kicker serif" data-i18n="stageKicker">ನಿನಗಾಗಿ ಮಾತ್ರ • Just For You</div>
+  <h1 class="stage-title serif" id="stageTitle">ನನ್ನ ಪ್ರೀತಿಯೇ, ಇದು ನಿನಗಾಗಿ</h1>
+  <p class="stage-subtitle" data-i18n="stageSub">
+    ಒಂದು ಸಣ್ಣ ಹೃದಯದ ಪತ್ರ… ನಿನ್ನ ಇಷ್ಟದ ರಾಗವನ್ನು ಆರಿಸಿ, ಮೊಹರು ಒಡೆದು ತೆರೆಯಿರಿ.
+  </p>
+
+  <button class="envelope-wrap" id="openEnvelopeBtn" aria-label="Tap to open love letter and play music">
+    <span class="env-shadow"></span>
+    <span class="env-back">
+      <span class="env-letter-peek">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <span data-i18n="peekText">ನಿನ್ನ ಹೆಸರಿನಲ್ಲಿ...</span>
+      </span>
+    </span>
+    <span class="env-front">
+      <svg viewBox="0 0 340 224" preserveAspectRatio="none">
+        <polygon points="0,0 170,122 0,224" fill="var(--env-body)" stroke="var(--border)" stroke-width="1"/>
+        <polygon points="340,0 170,122 340,224" fill="var(--env-body)" stroke="var(--border)" stroke-width="1"/>
+        <polygon points="0,224 170,108 340,224" fill="var(--env-flap)" stroke="var(--border)" stroke-width="1"/>
+      </svg>
+    </span>
+    <span class="env-flap">
+      <svg viewBox="0 0 340 135" preserveAspectRatio="none">
+        <polygon points="0,0 340,0 170,126" fill="var(--env-flap)" stroke="var(--border-strong)" stroke-width="1"/>
+      </svg>
+    </span>
+    <span class="wax-seal" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    </span>
+  </button>
+
+  <div class="open-cta" data-i18n="tapToOpen">ಮೊಹರನ್ನು ಒತ್ತಿ ಪತ್ರ ತೆರೆಯಿರಿ ✦ Tap the seal to open</div>
+
+  <div class="stage-tune-picker">
+    <div class="stage-tune-label" data-i18n="pickTuneBefore">ಹಿನ್ನೆಲೆ ರಾಗ ಆಯ್ಕೆ ನಿನಗೆ • Pick your opening tune:</div>
+    <div class="tune-chips" id="stageTuneChips"></div>
+  </div>
+</section>
+
+<!-- Stage 2: Main Love Letter Experience -->
+<main class="page" id="mainPage">
+
+  <!-- Letter Hero -->
+  <article class="letter-card" aria-label="Love letter">
+    <svg class="corner-ornament corner-tl" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 44V16C4 9.4 9.4 4 16 4h28"/><path d="M10 44V18c0-4.4 3.6-8 8-8h26" opacity="0.55"/><circle cx="14" cy="14" r="2.2" fill="currentColor"/></svg>
+    <svg class="corner-ornament corner-tr" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 44V16C4 9.4 9.4 4 16 4h28"/><path d="M10 44V18c0-4.4 3.6-8 8-8h26" opacity="0.55"/><circle cx="14" cy="14" r="2.2" fill="currentColor"/></svg>
+    <svg class="corner-ornament corner-bl" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 44V16C4 9.4 9.4 4 16 4h28"/><path d="M10 44V18c0-4.4 3.6-8 8-8h26" opacity="0.55"/><circle cx="14" cy="14" r="2.2" fill="currentColor"/></svg>
+    <svg class="corner-ornament corner-br" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 44V16C4 9.4 9.4 4 16 4h28"/><path d="M10 44V18c0-4.4 3.6-8 8-8h26" opacity="0.55"/><circle cx="14" cy="14" r="2.2" fill="currentColor"/></svg>
+
+    <div class="letter-date-row">
+      <span id="todayLabel"></span>
+      <span class="days-counter" id="daysCounter" style="display:none;"></span>
+    </div>
+
+    <div class="hero-salutation" id="salutationLine"></div>
+    <h2 class="hero-title serif" id="heroHeadline"></h2>
+    <div class="hero-sub" id="heroSubline"></div>
+
+    <div class="divider">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    </div>
+
+    <div class="letter-body" id="letterBody"></div>
+
+    <div class="custom-note-box" id="customNoteDisplay" style="display:none;"></div>
+
+    <div class="letter-signature">
+      <div class="sign-label" id="signLabel"></div>
+      <div class="sign-name serif" id="signName"></div>
+    </div>
+  </article>
+
+  <!-- Music Selection Lounge -->
+  <section class="section" id="musicSection" aria-label="Background music selector">
+    <div class="section-head">
+      <div class="section-eyebrow" data-i18n="musicEyebrow">ಆಯ್ಕೆ ನಿನಗೆ ಬಿಟ್ಟಿದ್ದು • Your Soundtrack</div>
+      <h2 class="section-title serif" data-i18n="musicTitle">ನಿನ್ನ ಇಷ್ಟದ ರಾಗವನ್ನು ಆರಿಸು</h2>
+      <p class="section-desc" data-i18n="musicDesc">
+        ನಾನು 4 ಪ್ರೀತಿಯ ರಾಗಗಳನ್ನು ಇಟ್ಟಿದ್ದೇನೆ — ಅಥವಾ ನಿನ್ನ ಫೋನ್‌ನಲ್ಲಿರುವ ನಿನ್ನ ಮೆಚ್ಚಿನ ಹಾಡನ್ನೂ ಹಾಕಿಕೊಳ್ಳಬಹುದು.
+      </p>
+    </div>
+
+    <div class="music-panel">
+      <div class="music-top">
+        <div class="now-playing">
+          <button class="play-circle" id="playPauseBtn" aria-label="Play or pause music">
+            <svg id="playIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+          </button>
+          <div class="track-meta">
+            <div class="track-name" id="nowPlayingTitle">Kanasina Raaga (Mohanam Flute)</div>
+            <div class="track-sub" id="nowPlayingSub">Tap play to begin the melody</div>
+          </div>
+        </div>
+        <div class="viz-wrap">
+          <canvas id="vizCanvas" width="280" height="72" aria-hidden="true"></canvas>
+          <label class="vol-control" aria-label="Volume">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg>
+            <input type="range" id="volumeSlider" min="0" max="1" step="0.02" value="0.68" />
+          </label>
+        </div>
+      </div>
+
+      <div class="track-grid" id="trackGrid"></div>
+
+      <div class="upload-song-row">
+        <span id="uploadStatus" data-i18n="uploadHint">ಬೇರೆ ಕನ್ನಡ/ಹಿಂದಿ ಫಿಲ್ಮ್ ಹಾಡು ಬೇಕಾ? ಇಲ್ಲಿಂದ ಆರಿಸು.</span>
+        <label class="upload-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span data-i18n="uploadBtn">ನಿನ್ನದೇ ಹಾಡು ಹಾಕು</span>
+          <input type="file" id="customAudioInput" accept="audio/*" hidden />
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Reasons I Love You -->
+  <section class="section" id="reasonsSection" aria-label="Reasons I love you">
+    <div class="section-head">
+      <div class="section-eyebrow" data-i18n="reasonsEyebrow">ಹೃದಯದ ಮಾತುಗಳು • Little Secrets</div>
+      <h2 class="section-title serif" data-i18n="reasonsTitle">ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುವ 6 ಕಾರಣಗಳು</h2>
+      <p class="section-desc" data-i18n="reasonsDesc">ಪ್ರತಿ ಕಾರ್ಡ್‌ನ್ನು ಒತ್ತಿ ನೋಡು — ಒಳಗಿರುವ ಮಾತು ನಿನಗಾಗಿಯೇ ಬರೆದದ್ದು.</p>
+    </div>
+
+    <div class="reasons-progress" id="reasonsProgress">0 / 6</div>
+    <div class="reasons-grid" id="reasonsGrid"></div>
+  </section>
+
+  <!-- Her Choice Interactive Keepsake -->
+  <section class="section" id="choiceSection" aria-label="Her choices">
+    <div class="section-head">
+      <div class="section-eyebrow" data-i18n="choiceEyebrow">ಆಯ್ಕೆ ನಿನಗೇ ಬಿಟ್ಟಿದ್ದೇನೆ • Your Wish Is Mine</div>
+      <h2 class="section-title serif" data-i18n="choiceTitle">ನಮ್ಮ ಮುಂದಿನ ಕ್ಷಣ ಹೇಗಿರಲಿ?</h2>
+      <p class="section-desc" data-i18n="choiceDesc">ಇಲ್ಲಿ ಎಲ್ಲಾ ಆಯ್ಕೆಯೂ ನಿನ್ನದೇ — ನಿನಗೆ ಇಷ್ಟವಾದುದನ್ನು ಆರಿಸು, ಅದು ನನ್ನ ಮಾತು.</p>
+    </div>
+
+    <div class="choice-card">
+      <div class="choice-group">
+        <div class="choice-label">
+          <span data-i18n="datePrompt">1. ನಮ್ಮ ಮುಂದಿನ ಭೇಟಿ?</span>
+          <small data-i18n="pickOneOrMore">ನಿನ್ನ ಇಷ್ಟದವುಗಳನ್ನು ಒತ್ತು</small>
+        </div>
+        <div class="choice-options" id="dateOptions"></div>
+      </div>
+
+      <div class="choice-group">
+        <div class="choice-label">
+          <span data-i18n="giftPrompt">2. ನನ್ನ ಕಡೆಯಿಂದ ನಿನಗೆ ಏನು ಬೇಕು?</span>
+          <small data-i18n="pickOneOrMore">ನಿನ್ನ ಇಷ್ಟದವುಗಳನ್ನು ಒತ್ತು</small>
+        </div>
+        <div class="choice-options" id="giftOptions"></div>
+      </div>
+
+      <div class="choice-group">
+        <div class="choice-label">
+          <span data-i18n="moodPrompt">3. ಈ ಪತ್ರದ ವಾತಾವರಣ & ಬಣ್ಣ?</span>
+          <small data-i18n="instantChange">ತಕ್ಷಣ ಬದಲಾಗುತ್ತದೆ</small>
+        </div>
+        <div class="choice-options" id="moodOptions"></div>
+      </div>
+
+      <!-- Personalized Keepsake Ticket -->
+      <div class="ticket" id="promiseTicket">
+        <div class="ticket-head">
+          <div class="ticket-title serif" data-i18n="ticketTitle">✦ ನಿನ್ನ ಆಯ್ಕೆಯ ಪ್ರೀತಿಯ ವಚನ ಪತ್ರ</div>
+          <div class="ticket-code" id="ticketCode">LOVE-FOREVER</div>
+        </div>
+        <div class="ticket-grid">
+          <div class="ticket-item">
+            <strong data-i18n="tSong">ಆಯ್ಕೆ ಮಾಡಿದ ಹಾಡು</strong>
+            <span id="ticketSong">—</span>
+          </div>
+          <div class="ticket-item">
+            <strong data-i18n="tDate">ಮುಂದಿನ ಭೇಟಿ</strong>
+            <span id="ticketDate">—</span>
+          </div>
+          <div class="ticket-item">
+            <strong data-i18n="tGift">ನನ್ನ ಕಡೆಯ ಉಡುಗೊರೆ</strong>
+            <span id="ticketGift">—</span>
+          </div>
+          <div class="ticket-item">
+            <strong data-i18n="tMood">ಪತ್ರದ ಬಣ್ಣ</strong>
+            <span id="ticketMood">—</span>
+          </div>
+        </div>
+        <div class="ticket-actions">
+          <button class="btn btn-primary btn-sm" id="copyReplyBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-i18n="copyBtn">ನನಗೆ ಕಳುಹಿಸಲು Copy ಮಾಡು</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" id="downloadCardBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="downloadBtn">ಕಾರ್ಡ್ Save ಮಾಡು (PNG)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Finale Heartfelt Question -->
+  <section class="section" id="finaleSection" aria-label="Final love question">
+    <div class="finale-card">
+      <div class="finale-heart" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      </div>
+      <h2 class="finale-q serif" id="finaleQuestion">ಸದಾ ಹೀಗೇ ನನ್ನ ಜೊತೆ ಇರುವೆಯಾ?</h2>
+      <p class="finale-sub" data-i18n="finaleSub">ಯಾವ ಒತ್ತಾಯವೂ ಇಲ್ಲ… ನಿನಗೆ ಹೇಗೆ ಅನಿಸುತ್ತೋ ಅದೇ ಆಯ್ಕೆಯನ್ನು ಒತ್ತು.</p>
+      <div class="finale-btns">
+        <button class="btn btn-primary" id="yesBtn" data-i18n="yesBtn">ಹೌದು, ಸದಾ ನಿನ್ನ ಜೊತೆಯೇ ❤️</button>
+        <button class="btn btn-secondary" id="hugBtn" data-i18n="hugBtn">ಮೊದಲು ಒಂದು ಅಪ್ಪುಗೆ ಕೊಡು 🤗</button>
+      </div>
+      <div class="finale-response" id="finaleResponse" role="status" aria-live="polite">
+        <h3 class="serif" id="responseTitle"></h3>
+        <p id="responseText"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Floating Mini Audio Dock -->
+<div class="mini-player" id="miniPlayer" aria-label="Mini music player">
+  <button class="mini-play" id="miniPlayBtn" aria-label="Play or pause">
+    <svg id="miniPlayIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+  </button>
+  <span class="mini-label" id="miniTrackName">Kanasina Raaga</span>
+  <button class="mini-next" id="miniNextBtn" title="Next tune" aria-label="Switch to next tune">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+  </button>
+</div>
+
+<!-- Subtle Personalize Modal (for sender before sharing) -->
+<div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="editModalTitle" class="serif">ಪತ್ರವನ್ನು ವೈಯಕ್ತಿಕಗೊಳಿಸು • Personalize</h2>
+      <button class="pill-btn icon-btn" id="closeEditBtn" aria-label="Close">✕</button>
+    </div>
+    <div class="field">
+      <label for="inputHerName">ಅವಳ ಹೆಸರು / Her Name</label>
+      <input type="text" id="inputHerName" placeholder="e.g., ನನ್ನ ಪ್ರೀತಿ / Ananya" maxlength="40" />
+    </div>
+    <div class="field">
+      <label for="inputHisName">ನಿನ್ನ ಹೆಸರು / Your Name</label>
+      <input type="text" id="inputHisName" placeholder="e.g., ನಿನ್ನ ಪ್ರೀತಿ / Yours Forever" maxlength="40" />
+    </div>
+    <div class="field">
+      <label for="inputStartDate">ನೀವು ಭೇಟಿಯಾದ ದಿನ / Special Date (optional)</label>
+      <input type="date" id="inputStartDate" />
+    </div>
+    <div class="field">
+      <label for="inputCustomNote">ನಿನ್ನದೇ ವಿಶೇಷ ಮಾತು / Personal Note (optional)</label>
+      <textarea id="inputCustomNote" placeholder="Write a secret line just between you two..." maxlength="320"></textarea>
+    </div>
+    <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; margin-top:16px;">
+      <button class="btn btn-secondary btn-sm" id="copyShareLinkBtn" type="button">Copy Share Hash</button>
+      <button class="btn btn-primary btn-sm" id="saveEditBtn" type="button">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ══════════════════════════════════════════════════
+     1. CONTENT & LOCALIZATION (Kannada / English / Both)
+     ══════════════════════════════════════════════════ */
+  const I18N = {
+    stageKicker: { kn: 'ನಿನಗಾಗಿ ಮಾತ್ರ', en: 'Written Just For You', both: 'ನಿನಗಾಗಿ ಮಾತ್ರ • Just For You' },
+    stageSub: {
+      kn: 'ಒಂದು ಸಣ್ಣ ಹೃದಯದ ಪತ್ರ… ನಿನ್ನ ಇಷ್ಟದ ರಾಗವನ್ನು ಆರಿಸಿ, ಮೊಹರು ಒಡೆದು ತೆರೆಯಿರಿ.',
+      en: 'A small letter from my heart… choose the tune you love, break the seal, and read.',
+      both: 'ಒಂದು ಸಣ್ಣ ಹೃದಯದ ಪತ್ರ… ನಿನ್ನ ಇಷ್ಟದ ರಾಗವನ್ನು ಆರಿಸಿ, ಮೊಹರು ಒಡೆದು ತೆರೆಯಿರಿ.'
+    },
+    peekText: { kn: 'ನಿನ್ನ ಹೆಸರಿನಲ್ಲಿ...', en: 'In your name...', both: 'ನಿನ್ನ ಹೆಸರಿನಲ್ಲಿ...' },
+    tapToOpen: { kn: 'ಮೊಹರನ್ನು ಒತ್ತಿ ಪತ್ರ ತೆರೆಯಿರಿ ✦', en: 'Tap the seal to open ✦', both: 'ಮೊಹರನ್ನು ಒತ್ತಿ ಪತ್ರ ತೆರೆಯಿರಿ ✦ Tap the seal' },
+    pickTuneBefore: { kn: 'ಹಿನ್ನೆಲೆ ರಾಗ ಆಯ್ಕೆ ನಿನಗೆ:', en: 'Pick your opening melody:', both: 'ಹಿನ್ನೆಲೆ ರಾಗ ಆಯ್ಕೆ ನಿನಗೆ • Pick your tune:' },
+    musicEyebrow: { kn: 'ಆಯ್ಕೆ ನಿನಗೆ ಬಿಟ್ಟಿದ್ದು', en: 'Your Soundtrack', both: 'ಆಯ್ಕೆ ನಿನಗೆ ಬಿಟ್ಟಿದ್ದು • Your Soundtrack' },
+    musicTitle: { kn: 'ನಿನ್ನ ಇಷ್ಟದ ರಾಗವನ್ನು ಆರಿಸು', en: 'Choose the Song Your Heart Loves', both: 'ನಿನ್ನ ಇಷ್ಟದ ರಾಗವನ್ನು ಆರಿಸು' },
+    musicDesc: {
+      kn: 'ನಾನು 4 ಪ್ರೀತಿಯ ರಾಗಗಳನ್ನು ಇಟ್ಟಿದ್ದೇನೆ — ಅಥವಾ ನಿನ್ನ ಫೋನ್‌ನಲ್ಲಿರುವ ನಿನ್ನ ಮೆಚ್ಚಿನ ಹಾಡನ್ನೂ ಹಾಕಿಕೊಳ್ಳಬಹುದು.',
+      en: 'I crafted 4 gentle romantic melodies for you — or pick any favorite song right from your device.',
+      both: '4 ಪ್ರೀತಿಯ ರಾಗಗಳನ್ನು ಇಟ್ಟಿದ್ದೇನೆ — ಅಥವಾ ನಿನ್ನ ಫೋನ್‌ನ ನಿನ್ನ ಮೆಚ್ಚಿನ ಹಾಡನ್ನೂ ಹಾಕು.'
+    },
+    uploadHint: {
+      kn: 'ಬೇರೆ ಕನ್ನಡ ಅಥವಾ ಇಷ್ಟದ ಹಾಡು ಬೇಕಾ? ಇಲ್ಲಿಂದ ಆರಿಸು.',
+      en: 'Want your own favorite film song playing instead?',
+      both: 'ಬೇರೆ ಇಷ್ಟದ ಹಾಡು ಬೇಕಾ? Pick your own song.'
+    },
+    uploadBtn: { kn: 'ನಿನ್ನದೇ ಹಾಡು ಹಾಕು', en: 'Upload Your Song', both: 'ನಿನ್ನದೇ ಹಾಡು ಹಾಕು' },
+    reasonsEyebrow: { kn: 'ಹೃದಯದ ಮಾತುಗಳು', en: 'Little Secrets', both: 'ಹೃದಯದ ಮಾತುಗಳು • Little Secrets' },
+    reasonsTitle: { kn: 'ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುವ 6 ಕಾರಣಗಳು', en: '6 Little Reasons You Are My World', both: 'ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುವ 6 ಕಾರಣಗಳು' },
+    reasonsDesc: {
+      kn: 'ಪ್ರತಿ ಕಾರ್ಡ್‌ನ್ನು ಒತ್ತಿ ನೋಡು — ಒಳಗಿರುವ ಮಾತು ನಿನಗಾಗಿಯೇ ಬರೆದದ್ದು.',
+      en: 'Tap each card gently to uncover what my heart keeps noticing about you.',
+      both: 'ಪ್ರತಿ ಕಾರ್ಡ್‌ನ್ನು ಒತ್ತಿ ನೋಡು — Tap each card to reveal.'
+    },
+    choiceEyebrow: { kn: 'ಆಯ್ಕೆ ನಿನಗೇ ಬಿಟ್ಟಿದ್ದೇನೆ', en: 'Your Wish Is Mine', both: 'ಆಯ್ಕೆ ನಿನಗೇ ಬಿಟ್ಟಿದ್ದೇನೆ • Your Choice' },
+    choiceTitle: { kn: 'ನಮ್ಮ ಮುಂದಿನ ಕ್ಷಣ ಹೇಗಿರಲಿ?', en: 'You Choose What Happens Next', both: 'ನಮ್ಮ ಮುಂದಿನ ಕ್ಷಣ ಹೇಗಿರಲಿ?' },
+    choiceDesc: {
+      kn: 'ಇಲ್ಲಿ ಎಲ್ಲಾ ಆಯ್ಕೆಯೂ ನಿನ್ನದೇ — ನಿನಗೆ ಇಷ್ಟವಾದುದನ್ನು ಆರಿಸು, ಅದು ನನ್ನ ಮಾತು.',
+      en: 'Every single choice here is yours — pick whatever makes you smile, and I promise it.',
+      both: 'ಇಲ್ಲಿ ಎಲ್ಲಾ ಆಯ್ಕೆಯೂ ನಿನ್ನದೇ — whatever you pick is my promise.'
+    },
+    datePrompt: { kn: '1. ನಮ್ಮ ಮುಂದಿನ ಭೇಟಿ?', en: '1. Pick our next date?', both: '1. ನಮ್ಮ ಮುಂದಿನ ಭೇಟಿ? / Next Date' },
+    giftPrompt: { kn: '2. ನನ್ನ ಕಡೆಯಿಂದ ನಿನಗೆ ಏನು ಬೇಕು?', en: '2. Pick a gift from my heart?', both: '2. ನನ್ನ ಕಡೆಯಿಂದ ಏನು ಬೇಕು? / Gift' },
+    moodPrompt: { kn: '3. ಈ ಪತ್ರದ ಬಣ್ಣ & ವಾತಾವರಣ?', en: '3. Choose the mood of this letter?', both: '3. ಪತ್ರದ ವಾತಾವರಣ? / Mood' },
+    pickOneOrMore: { kn: 'ಒಂದೋ ಅಥವಾ ಹೆಚ್ಚು ಆರಿಸು', en: 'Pick one or more', both: 'Pick one or more' },
+    instantChange: { kn: 'ತಕ್ಷಣ ಬದಲಾಗುತ್ತದೆ', en: 'Changes instantly', both: 'Changes instantly' },
+    ticketTitle: { kn: '✦ ನಿನ್ನ ಆಯ್ಕೆಯ ಪ್ರೀತಿಯ ವಚನ ಪತ್ರ', en: '✦ Your Personal Love Promise Ticket', both: '✦ ನಿನ್ನ ಆಯ್ಕೆಯ ವಚನ ಪತ್ರ' },
+    tSong: { kn: 'ಆಯ್ಕೆ ಮಾಡಿದ ಹಾಡು', en: 'Chosen Melody', both: 'ಹಾಡು / Song' },
+    tDate: { kn: 'ಮುಂದಿನ ಭೇಟಿ', en: 'Next Date', both: 'ಭೇಟಿ / Date' },
+    tGift: { kn: 'ಉಡುಗೊರೆ', en: 'Promise Gift', both: 'ಉಡುಗೊರೆ / Gift' },
+    tMood: { kn: 'ವಾತಾವರಣ', en: 'Theme Mood', both: 'ಬಣ್ಣ / Mood' },
+    copyBtn: { kn: 'ನನಗೆ ಕಳುಹಿಸಲು Copy ಮಾಡು', en: 'Copy Reply to Send Me', both: 'Copy ಮಾಡಿ ಕಳುಹಿಸು' },
+    downloadBtn: { kn: 'ಕಾರ್ಡ್ Save ಮಾಡು (PNG)', en: 'Save Ticket (PNG)', both: 'Save Ticket (PNG)' },
+    finaleSub: {
+      kn: 'ಯಾವ ಒತ್ತಾಯವೂ ಇಲ್ಲ… ನಿನಗೆ ಹೇಗೆ ಅನಿಸುತ್ತೋ ಅದೇ ಆಯ್ಕೆಯನ್ನು ಒತ್ತು.',
+      en: 'Zero pressure, only love… pick whichever button feels right to your heart.',
+      both: 'ಯಾವ ಒತ್ತಾಯವೂ ಇಲ್ಲ… ನಿನಗೆ ಇಷ್ಟವಾದ ಆಯ್ಕೆಯನ್ನು ಒತ್ತು.'
+    },
+    yesBtn: { kn: 'ಹೌದು, ಸದಾ ನಿನ್ನ ಜೊತೆಯೇ ❤️', en: 'Yes, Always With You ❤️', both: 'ಹೌದು, ಸದಾ ನಿನ್ನ ಜೊತೆಯೇ ❤️' },
+    hugBtn: { kn: 'ಮೊದಲು ಒಂದು ಅಪ್ಪುಗೆ ಕೊಡು 🤗', en: 'Give Me a Warm Hug First 🤗', both: 'ಮೊದಲು ಒಂದು ಅಪ್ಪುಗೆ ಕೊಡು 🤗' }
+  };
+
+  const LETTER_PARAGRAPHS = [
+    {
+      kn: 'ನಿನ್ನ ಪರಿಚಯವಾದ ದಿನದಿಂದ, ನನ್ನ ಪ್ರತಿಯೊಂದು ಸಾಮಾನ್ಯ ದಿನವೂ ಒಂದು ಸುಂದರ ಕವಿತೆಯಾಗಿದೆ. ನಿನಗರಿವಿಲ್ಲದೇನೇ, ನಿನ್ನ ಒಂದು ಸಣ್ಣ ನಗು ನನ್ನ ಇಡೀ ದಿನದ ದಣಿವನ್ನು ಮರೆಸಿಬಿಡುತ್ತದೆ.',
+      en: 'Ever since you walked into my life, even the most ordinary days have turned into quiet poetry. Without even realizing it, a single smile from you wipes away every tired hour I carry.'
+    },
+    {
+      kn: 'ಜಗತ್ತಿನಲ್ಲಿ ಎಷ್ಟೇ ಶಬ್ದಗಳಿದ್ದರೂ, ನಿನ್ನ ಧ್ವನಿ ಕೇಳಿದಾಗ ಮಾತ್ರ ಮನಸ್ಸಿಗೆ ಒಂದು ಅಪರೂಪದ ನೆಮ್ಮದಿ ಸಿಗುತ್ತದೆ. ನಿನ್ನ ಕಣ್ಣಲ್ಲಿ ನಾನು ನನ್ನ ಶಾಂತಿಯನ್ನು, ನನ್ನ ಭವಿಷ್ಯವನ್ನು, ನನ್ನ ಮನೆಯನ್ನೇ ಕಂಡಿದ್ದೇನೆ.',
+      en: 'No matter how loud the world gets, your voice is the only place where my mind truly feels calm. In your eyes, I have found my peace, my favorite story, and my home.'
+    },
+    {
+      kn: 'ಹಾಡು, ಬಣ್ಣ, ನಮ್ಮ ಮುಂದಿನ ಭೇಟಿ — ಈ ಪತ್ರದಲ್ಲಿ ಎಲ್ಲವನ್ನೂ ನಿನ್ನ ಆಯ್ಕೆಗೇ ಬಿಟ್ಟಿದ್ದೇನೆ. ಯಾಕೆಂದರೆ, ನಿನ್ನ ಖುಷಿಗಿಂತ ದೊಡ್ಡದು ನನಗೆ ಬೇರೆ ಯಾವುದೂ ಇಲ್ಲ. ಯಾವತ್ತೂ ಹೀಗೇ ನಗುತ್ತಾ ಇರು, ನಿನ್ನ ಜೊತೆ ಪ್ರತಿ ಹೆಜ್ಜೆಯಲ್ಲೂ ನಾನಿರುತ್ತೇನೆ.',
+      en: 'From the melody playing behind these words to our next date together — I left every choice in this letter to you. Because nothing in this world matters more to me than seeing you genuinely happy. Keep smiling like that, and I will walk every step right beside you.'
+    }
+  ];
+
+  const REASONS = [
+    { num: '01', knT: 'ನಿನ್ನ ನಗು', enT: 'Your Smile', knB: 'ನೀನು ಮನಸಾರೆ ನಕ್ಕಾಗ, ಇಡೀ ಜಗತ್ತೇ ಒಂದೆರಡು ಕ್ಷಣ ನಿಂತು ನಿನ್ನನ್ನು ನೋಡಿದಂತಾಗುತ್ತದೆ.', enB: 'When you smile genuinely, the whole world feels softer, brighter, and completely worth everything.' },
+    { num: '02', knT: 'ನಿನ್ನ ಧ್ವನಿ', enT: 'Your Voice', knB: 'ನನ್ನ ದಿನ ಎಷ್ಟೇ ಕಷ್ಟವಾಗಿದ್ದರೂ, ನಿನ್ನ ಜೊತೆ ಐದು ನಿಮಿಷ ಮಾತಾಡಿದರೆ ಸಾಕು ಮನಸ್ಸು ಹಗುರಾಗುತ್ತದೆ.', enB: 'Even on my heaviest days, five minutes of hearing your voice brings my heart straight back to peace.' },
+    { num: '03', knT: 'ನಿನ್ನ ಒಳ್ಳೆಯ ಮನಸ್ಸು', enT: 'Your Kind Heart', knB: 'ನೀನು ಬೇರೆಯವರ ಬಗ್ಗೆ ತೋರುವ ಕಾಳಜಿ ಮತ್ತು ಶುದ್ಧ ಪ್ರೀತಿ ನನ್ನನ್ನು ಪ್ರತಿದಿನ ನಿನ್ನತ್ತ ಇನ್ನಷ್ಟು ಸೆಳೆಯುತ್ತದೆ.', enB: 'The quiet gentleness and care you show people makes me fall in love with you all over again every day.' },
+    { num: '04', knT: 'ನಮ್ಮ ಸಣ್ಣ ಕ್ಷಣಗಳು', enT: 'Little Moments', knB: 'ದೊಡ್ಡ ಸರ್ಪ್ರೈಸ್‌ಗಳಿಗಿಂತ, ನಿನ್ನ ಜೊತೆ ಕುಳಿತು ಸುಮ್ಮನೆ ಮಾತಾಡುವ ಸಣ್ಣ ಕ್ಷಣಗಳೇ ನನಗೆ ಅತ್ಯಂತ ಅಮೂಲ್ಯ.', enB: 'More than grand gestures, the quiet ordinary moments laughing over nothing with you are my favorite treasures.' },
+    { num: '05', knT: 'ನಿನ್ನ ಧೈರ್ಯ', enT: 'Your Quiet Strength', knB: 'ಯಾವುದೇ ಸಂದರ್ಭದಲ್ಲೂ ನೀನು ತೋರುವ ನಂಬಿಕೆ ಮತ್ತು ಧೈರ್ಯ ನನಗೆ ಯಾವಾಗಲೂ ಸ್ಪೂರ್ತಿ.', enB: 'The grace and calm courage you carry through everything inspires me more than words can ever say.' },
+    { num: '06', knT: 'ನೀನು ನೀನಾಗಿಯೇ ಇರುವುದು', enT: 'Just Being You', knB: 'ಯಾವ ಬದಲಾವಣೆಯೂ ಬೇಡ — ನೀನು ಹೇಗಿದ್ದೀಯೋ ಹಾಗೆಯೇ ನನಗೆ ಪ್ರಪಂಚದ ಅತ್ಯಂತ ಸುಂದರ ವ್ಯಕ್ತಿ.', enB: 'You never need to change a single thing. Exactly as you are, you are my favorite person in this universe.' }
+  ];
+
+  const DATE_OPTS = [
+    { id: 'coffee', icon: '☕', kn: 'ಕಾಫಿ & ಸುದೀರ್ಘ ಮಾತು', en: 'Cozy Coffee & Talks' },
+    { id: 'drive', icon: '🌅', kn: 'ಸಂಜೆ ಲಾಂಗ್ ಡ್ರೈವ್', en: 'Sunset Long Drive' },
+    { id: 'rain', icon: '🌧️', kn: 'ಮಳೆ + ಸಿನಿಮಾ & ಸ್ನ್ಯಾಕ್ಸ್', en: 'Rainy Movie & Snacks' },
+    { id: 'dinner', icon: '🕯️', kn: 'ಕ್ಯಾಂಡಲ್ ಲೈಟ್ ಡಿನ್ನರ್', en: 'Candlelight Dinner' },
+    { id: 'walk', icon: '🍦', kn: 'ವಾಕ್ & ಐಸ್‌ಕ್ರೀಮ್', en: 'Evening Walk & Ice Cream' },
+    { id: 'stars', icon: '✨', kn: 'ಚಂದ್ರ ಬೆಳಕು & ಹಾಡುಗಳು', en: 'Stargazing & Music' }
+  ];
+
+  const GIFT_OPTS = [
+    { id: 'letter', icon: '💌', kn: 'ಕೈಬರಹದ ಪ್ರೀತಿಯ ಪತ್ರ', en: 'Handwritten Love Letter' },
+    { id: 'roses', icon: '🌹', kn: 'ಕೆಂಪು ಗುಲಾಬಿ ಹೂಗುಚ್ಛ', en: 'Red Roses Bouquet' },
+    { id: 'hug', icon: '🤍', kn: 'ಸುದೀರ್ಘ ಅಪ್ಪುಗೆ', en: 'Endless Warm Hug' },
+    { id: 'song', icon: '🎵', kn: 'ನಿನಗಾಗಿ ಹಾಡಿದ ಹಾಡು', en: 'A Song Just For You' },
+    { id: 'trip', icon: '🗺️', kn: 'ಸರ್ಪ್ರೈಸ್ ಡೇ ಟ್ರಿಪ್', en: 'Surprise Day Trip' },
+    { id: 'chocolate', icon: '🍫', kn: 'ಚಾಕ್ಲೇಟ್ & ಸ್ವೀಟ್ಸ್', en: 'Favorite Chocolates' }
+  ];
+
+  const MOOD_OPTS = [
+    { id: 'rose', icon: '🌸', kn: 'ಗುಲಾಬಿ ಹಗಲು', en: 'Rose Ivory' },
+    { id: 'velvet', icon: '🕯️', kn: 'ದೀಪದ ಸಂಜೆ', en: 'Candlelight Velvet' },
+    { id: 'moonlight', icon: '🌙', kn: 'ಮಲ್ಲಿಗೆ ರಾತ್ರಿ', en: 'Moonlight Jasmine' }
+  ];
+
+  const TRACKS = [
+    {
+      id: 'mohanam',
+      icon: '🪈',
+      title: 'Kanasina Raaga',
+      kn: 'ಕನಸಿನ ರಾಗ (ಕೊಳಲು)',
+      desc: 'Mohanam Raga bansuri flute with a soft tanpura breeze',
+      bpm: 64
+    },
+    {
+      id: 'piano',
+      icon: '🎹',
+      title: 'Neene Nanna Preethi',
+      kn: 'ನೀನೆ ನನ್ನ ಪ್ರೀತಿ (ಪಿಯಾನೋ)',
+      desc: 'Warm felt-piano ballad over lush romantic strings',
+      bpm: 68
+    },
+    {
+      id: 'musicbox',
+      icon: '✨',
+      title: 'Hunnime Beladingalu',
+      kn: 'ಹುಣ್ಣಿಮೆ ಬೆಳದಿಂಗಳು (ಮ್ಯೂಸಿಕ್ ಬಾಕ್ಸ್)',
+      desc: 'Dreamy moonlight waltz on a delicate celesta box',
+      bpm: 96
+    },
+    {
+      id: 'harp',
+      icon: '🎶',
+      title: 'Hridaya Geethe',
+      kn: 'ಹೃದಯ ಗೀತೆ (ಹಾರ್ಪ್)',
+      desc: 'Tender acoustic harp arpeggios, intimate & warm',
+      bpm: 82
+    }
+  ];
+
+  /* ══════════════════════════════════════════════════
+     2. STATE & PERSISTENCE
+     ══════════════════════════════════════════════════ */
+  const defaultState = {
+    lang: 'both',
+    theme: 'rose',
+    trackId: 'mohanam',
+    herName: '',
+    hisName: '',
+    startDate: '',
+    customNote: '',
+    dates: ['coffee'],
+    gifts: ['hug'],
+    flipped: [],
+    answered: ''
+  };
+
+  let state = loadState();
+  let customAudioEl = null;
+  let customAudioName = '';
+  let customMediaNode = null;
+
+  function loadState() {
+    let loaded = { ...defaultState };
+    try {
+      const saved = JSON.parse(localStorage.getItem('preeti_letter_state') || '{}');
+      loaded = { ...loaded, ...saved };
+    } catch (_) {}
+    // Support shareable URL hash customization (#c=base64)
+    try {
+      if (location.hash && location.hash.startsWith('#c=')) {
+        const raw = decodeURIComponent(escape(atob(location.hash.slice(3))));
+        const shared = JSON.parse(raw);
+        if (shared && typeof shared === 'object') {
+          loaded.herName = shared.herName || loaded.herName;
+          loaded.hisName = shared.hisName || loaded.hisName;
+          loaded.startDate = shared.startDate || loaded.startDate;
+          loaded.customNote = shared.customNote || loaded.customNote;
+          if (shared.theme) loaded.theme = shared.theme;
+          if (shared.trackId) loaded.trackId = shared.trackId;
+        }
+      }
+    } catch (_) {}
+    return loaded;
+  }
+
+  function saveState() {
+    try { localStorage.setItem('preeti_letter_state', JSON.stringify(state)); } catch (_) {}
+  }
+
+  /* ══════════════════════════════════════════════════
+     3. WEB AUDIO ROMANTIC SYNTH ENGINE
+     ══════════════════════════════════════════════════ */
+  const engine = {
+    ctx: null,
+    master: null,
+    filter: null,
+    reverb: null,
+    reverbGain: null,
+    analyser: null,
+    isPlaying: false,
+    stepTimer: null,
+    stepIdx: 0,
+    droneNodes: [],
+    volume: 0.68,
+
+    init() {
+      if (this.ctx) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      this.ctx = new AC();
+      this.master = this.ctx.createGain();
+      this.master.gain.value = this.volume * 0.55;
+
+      this.filter = this.ctx.createBiquadFilter();
+      this.filter.type = 'lowpass';
+      this.filter.frequency.value = 3400;
+      this.filter.Q.value = 0.6;
+
+      this.analyser = this.ctx.createAnalyser();
+      this.analyser.fftSize = 64;
+      this.analyser.smoothingTimeConstant = 0.82;
+
+      // Algorithmic silky stereo concert reverb
+      this.reverb = this.ctx.createConvolver();
+      this.reverb.buffer = this.createImpulse(2.7, 2.4);
+      this.reverbGain = this.ctx.createGain();
+      this.reverbGain.gain.value = 0.34;
+
+      this.filter.connect(this.master);
+      this.filter.connect(this.reverb);
+      this.reverb.connect(this.reverbGain);
+      this.reverbGain.connect(this.master);
+      this.master.connect(this.analyser);
+      this.analyser.connect(this.ctx.destination);
+    },
+
+    createImpulse(duration, decay) {
+      const rate = this.ctx.sampleRate;
+      const len = Math.floor(rate * duration);
+      const buf = this.ctx.createBuffer(2, len, rate);
+      for (let ch = 0; ch < 2; ch++) {
+        const data = buf.getChannelData(ch);
+        for (let i = 0; i < len; i++) {
+          const env = Math.pow(1 - i / len, decay);
+          data[i] = (Math.random() * 2 - 1) * env * 0.48;
+        }
+      }
+      return buf;
+    },
+
+    mtof(midi) {
+      return 440 * Math.pow(2, (midi - 69) / 12);
+    },
+
+    setVolume(v) {
+      this.volume = Math.max(0, Math.min(1, v));
+      if (this.master && this.ctx) {
+        this.master.gain.setTargetAtTime(this.volume * 0.55, this.ctx.currentTime, 0.06);
+      }
+      if (customAudioEl) customAudioEl.volume = this.volume;
+    },
+
+    stopDrone() {
+      this.droneNodes.forEach(n => {
+        try {
+          if (n.gain) n.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.25);
+          if (n.osc) n.osc.stop(this.ctx.currentTime + 0.9);
+        } catch (_) {}
+      });
+      this.droneNodes = [];
+    },
+
+    startDrone() {
+      this.stopDrone();
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      // Gentle Sa (D3=50) + Pa (A3=57) + high Sa (D4=62) warm drone
+      [[50, 0.075], [57, 0.048], [62, 0.025]].forEach(([midi, vol], idx) => {
+        const osc = this.ctx.createOscillator();
+        const lp = this.ctx.createBiquadFilter();
+        const g = this.ctx.createGain();
+        osc.type = idx === 0 ? 'triangle' : 'sine';
+        osc.frequency.value = this.mtof(midi);
+        lp.type = 'lowpass';
+        lp.frequency.value = 420;
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(vol, now + 1.8);
+        osc.connect(lp); lp.connect(g); g.connect(this.filter);
+        osc.start(now);
+        this.droneNodes.push({ osc, gain: g.gain });
+      });
+    },
+
+    playPiano(midi, dur, vel = 0.24, delay = 0) {
+      if (!this.ctx) return;
+      const t = this.ctx.currentTime + delay;
+      const f = this.mtof(midi);
+      const out = this.ctx.createGain();
+      const lp = this.ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(f * 5.2, t);
+      lp.frequency.exponentialRampToValueAtTime(Math.max(f * 1.4, 340), t + dur * 0.9);
+
+      out.gain.setValueAtTime(0.0001, t);
+      out.gain.linearRampToValueAtTime(vel, t + 0.022);
+      out.gain.exponentialRampToValueAtTime(vel * 0.42, t + Math.min(0.45, dur * 0.35));
+      out.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.35);
+
+      const o1 = this.ctx.createOscillator(); o1.type = 'triangle'; o1.frequency.setValueAtTime(f, t);
+      const o2 = this.ctx.createOscillator(); o2.type = 'sine'; o2.frequency.setValueAtTime(f * 2, t); o2.detune.value = 3;
+      const g2 = this.ctx.createGain(); g2.gain.value = 0.26;
+
+      o1.connect(lp); o2.connect(g2); g2.connect(lp);
+      lp.connect(out); out.connect(this.filter);
+      o1.start(t); o2.start(t);
+      o1.stop(t + dur + 0.42); o2.stop(t + dur + 0.42);
+    },
+
+    playPad(chord, dur, vel = 0.065) {
+      if (!this.ctx) return;
+      const t = this.ctx.currentTime;
+      const lp = this.ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 780;
+      const out = this.ctx.createGain();
+      out.gain.setValueAtTime(0.0001, t);
+      out.gain.linearRampToValueAtTime(vel, t + dur * 0.28);
+      out.gain.setValueAtTime(vel * 0.92, t + dur * 0.68);
+      out.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.8);
+      lp.connect(out); out.connect(this.filter);
+
+      chord.forEach((midi, i) => {
+        const osc = this.ctx.createOscillator();
+        osc.type = 'triangle';
+        osc.frequency.value = this.mtof(midi);
+        osc.detune.value = (i - 1) * 4.5;
+        osc.connect(lp);
+        osc.start(t);
+        osc.stop(t + dur + 0.9);
+      });
+    },
+
+    playFlute(midi, dur, vel = 0.24, glideFrom = null) {
+      if (!this.ctx) return;
+      const t = this.ctx.currentTime;
+      const target = this.mtof(midi);
+      const osc = this.ctx.createOscillator();
+      osc.type = 'sine';
+      if (glideFrom) {
+        osc.frequency.setValueAtTime(this.mtof(glideFrom), t);
+        osc.frequency.exponentialRampToValueAtTime(target, t + 0.14);
+      } else {
+        osc.frequency.setValueAtTime(target, t);
+      }
+      // Subtle soulful bansuri vibrato
+      const lfo = this.ctx.createOscillator();
+      const lfoGain = this.ctx.createGain();
+      lfo.frequency.value = 5.1;
+      lfoGain.gain.setValueAtTime(0.001, t);
+      lfoGain.gain.linearRampToValueAtTime(target * 0.006, t + 0.28);
+      lfo.connect(lfoGain); lfoGain.connect(osc.frequency);
+
+      const o2 = this.ctx.createOscillator();
+      o2.type = 'sine';
+      o2.frequency.setValueAtTime(glideFrom ? this.mtof(glideFrom) * 2 : target * 2, t);
+      if (glideFrom) o2.frequency.exponentialRampToValueAtTime(target * 2, t + 0.14);
+      const g2 = this.ctx.createGain(); g2.gain.value = 0.16;
+
+      const out = this.ctx.createGain();
+      out.gain.setValueAtTime(0.0001, t);
+      out.gain.linearRampToValueAtTime(vel, t + 0.12);
+      out.gain.setValueAtTime(vel * 0.88, t + Math.max(0.18, dur * 0.72));
+      out.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.28);
+
+      osc.connect(out);
+      o2.connect(g2); g2.connect(out);
+      out.connect(this.filter);
+      osc.start(t); o2.start(t); lfo.start(t);
+      osc.stop(t + dur + 0.35); o2.stop(t + dur + 0.35); lfo.stop(t + dur + 0.35);
+    },
+
+    playMusicBox(midi, dur = 1.6, vel = 0.2) {
+      if (!this.ctx) return;
+      const t = this.ctx.currentTime;
+      const f = this.mtof(midi);
+      const out = this.ctx.createGain();
+      out.gain.setValueAtTime(0.0001, t);
+      out.gain.linearRampToValueAtTime(vel, t + 0.008);
+      out.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+      const o1 = this.ctx.createOscillator(); o1.type = 'sine'; o1.frequency.value = f;
+      const o2 = this.ctx.createOscillator(); o2.type = 'sine'; o2.frequency.value = f * 3;
+      const g2 = this.ctx.createGain(); g2.gain.value = 0.14;
+      o1.connect(out); o2.connect(g2); g2.connect(out);
+      out.connect(this.filter);
+      o1.start(t); o2.start(t);
+      o1.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
+    },
+
+    playHarp(midi, dur = 1.45, vel = 0.22) {
+      if (!this.ctx) return;
+      const t = this.ctx.currentTime;
+      const f = this.mtof(midi);
+      const lp = this.ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(Math.min(f * 6.5, 4200), t);
+      lp.frequency.exponentialRampToValueAtTime(Math.max(f * 1.15, 280), t + 0.55);
+
+      const out = this.ctx.createGain();
+      out.gain.setValueAtTime(0.0001, t);
+      out.gain.linearRampToValueAtTime(vel, t + 0.012);
+      out.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+      const osc = this.ctx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.value = f;
+      osc.connect(lp); lp.connect(out); out.connect(this.filter);
+      osc.start(t); osc.stop(t + dur + 0.08);
+    },
+
+    playChimeFlourish() {
+      this.init();
+      if (!this.ctx) return;
+      if (this.ctx.state === 'suspended') this.ctx.resume();
+      [72, 76, 79, 83, 84, 88].forEach((m, i) => {
+        setTimeout(() => this.playMusicBox(m, 1.8, 0.16), i * 85);
+      });
+    },
+
+    /* ── Carefully composed romantic phrases ── */
+    tick() {
+      if (!this.isPlaying || state.trackId === 'custom') return;
+      const i = this.stepIdx;
+
+      if (state.trackId === 'mohanam') {
+        // Mohanam Raga (D E F# A B) — soulful Indian romantic phrasing
+        const beat = 0.62;
+        const phrase = [
+          [74, 2, null], [76, 1, 74], [78, 2, 76], [81, 3, 78],
+          [83, 2, 81], [81, 1, null], [78, 2, 81], [76, 2, 78], [74, 1, null],
+          [74, 1, null], [78, 2, 74], [81, 2, 78], [86, 3, 81],
+          [83, 2, 86], [81, 2, 83], [78, 2, 81], [76, 1, 78], [74, 3, 76],
+          [69, 2, null], [74, 2, 69], [76, 2, 74], [78, 2, 76],
+          [81, 2, 78], [78, 1, null], [76, 2, 78], [74, 3, 76]
+        ];
+        const note = phrase[i % phrase.length];
+        if (i % 8 === 0) this.playPad([50, 57, 62, 66], beat * 7.5, 0.048);
+        if (i % 4 === 0) this.playHarp(i % 8 === 0 ? 50 : 57, 2.2, 0.12);
+        this.playFlute(note[0], beat * note[1] * 0.96, 0.24, note[2]);
+        this.stepIdx++;
+        this.stepTimer = setTimeout(() => this.tick(), beat * note[1] * 1000);
+        return;
+      }
+
+      if (state.trackId === 'piano') {
+        // Felt Piano Ballad in F major: Fmaj7 -> Dm7 -> Bbmaj7 -> Csus4/C
+        const step = 0.44;
+        const bars = [
+          { chord: [53, 60, 64, 67], bass: 41, arp: [60, 64, 67, 72], mel: [77, null, 76, null, 72, null, null, null] },
+          { chord: [50, 57, 60, 64], bass: 38, arp: [57, 60, 64, 69], mel: [74, null, 72, null, 69, null, 72, null] },
+          { chord: [46, 53, 57, 62], bass: 46, arp: [53, 57, 62, 65], mel: [74, null, null, 76, 77, null, 72, null] },
+          { chord: [48, 55, 60, 64], bass: 48, arp: [55, 60, 62, 64], mel: [72, null, 74, null, 76, null, 72, null] }
+        ];
+        const barIdx = Math.floor(i / 8) % bars.length;
+        const pos = i % 8;
+        const bar = bars[barIdx];
+        if (pos === 0) {
+          this.playPiano(bar.bass, step * 7.2, 0.22);
+          this.playPad(bar.chord, step * 7.8, 0.052);
+        }
+        if (pos % 2 === 0) {
+          this.playPiano(bar.arp[pos / 2], step * 3.4, 0.13);
+        }
+        const m = bar.mel[pos];
+        if (m) this.playPiano(m, step * 2.8, 0.24);
+        this.stepIdx++;
+        this.stepTimer = setTimeout(() => this.tick(), step * 1000);
+        return;
+      }
+
+      if (state.trackId === 'musicbox') {
+        // Dreamy 3/4 waltz music box in G major: G -> Em -> C -> D7
+        const step = 0.34;
+        const bars = [
+          { bass: 55, h: [62, 67], mel: [79, 0, 78, 79, 0, 74] },
+          { bass: 52, h: [59, 64], mel: [76, 0, 74, 76, 0, 71] },
+          { bass: 48, h: [60, 64], mel: [72, 0, 76, 79, 0, 76] },
+          { bass: 50, h: [57, 66], mel: [74, 0, 78, 76, 0, 74] }
+        ];
+        const bar = bars[Math.floor(i / 6) % bars.length];
+        const pos = i % 6;
+        if (pos === 0) this.playMusicBox(bar.bass, 2.2, 0.13);
+        if (pos === 2 || pos === 4) this.playMusicBox(bar.h[pos === 2 ? 0 : 1], 1.5, 0.09);
+        if (bar.mel[pos]) this.playMusicBox(bar.mel[pos], 1.85, 0.19);
+        this.stepIdx++;
+        this.stepTimer = setTimeout(() => this.tick(), step * 1000);
+        return;
+      }
+
+      if (state.trackId === 'harp') {
+        // Warm acoustic harp progression: C -> G/B -> Am7 -> Fmaj7
+        const step = 0.36;
+        const bars = [
+          [48, 55, 60, 64, 67, 72, 67, 64],
+          [47, 55, 59, 62, 67, 71, 67, 62],
+          [45, 52, 57, 60, 64, 69, 64, 60],
+          [41, 48, 53, 57, 60, 65, 64, 60]
+        ];
+        const bar = bars[Math.floor(i / 8) % bars.length];
+        const pos = i % 8;
+        this.playHarp(bar[pos], 1.65, pos === 0 ? 0.24 : 0.18);
+        if (pos === 0) this.playPad(bar.slice(1, 4), step * 7.6, 0.044);
+        if (pos === 4 && Math.floor(i / 8) % 2 === 1) this.playHarp(bar[5] + 12, 1.4, 0.11);
+        this.stepIdx++;
+        this.stepTimer = setTimeout(() => this.tick(), step * 1000);
+      }
+    },
+
+    start() {
+      this.init();
+      if (!this.ctx) return;
+      if (this.ctx.state === 'suspended') this.ctx.resume();
+
+      if (state.trackId === 'custom' && customAudioEl) {
+        this.stopSynthOnly();
+        customAudioEl.volume = this.volume;
+        customAudioEl.play().catch(() => {});
+        this.isPlaying = true;
+        updatePlayerUI();
+        return;
+      }
+
+      if (customAudioEl) customAudioEl.pause();
+      clearTimeout(this.stepTimer);
+      this.isPlaying = true;
+      this.stepIdx = 0;
+      if (state.trackId === 'mohanam') this.startDrone();
+      else this.stopDrone();
+      this.tick();
+      updatePlayerUI();
+    },
+
+    stopSynthOnly() {
+      clearTimeout(this.stepTimer);
+      this.stopDrone();
+    },
+
+    pause() {
+      this.isPlaying = false;
+      this.stopSynthOnly();
+      if (customAudioEl) customAudioEl.pause();
+      updatePlayerUI();
+    },
+
+    toggle() {
+      if (this.isPlaying) this.pause();
+      else this.start();
+    },
+
+    selectTrack(id, autoPlay = true) {
+      state.trackId = id;
+      saveState();
+      renderTrackUI();
+      updateTicket();
+      if (autoPlay) {
+        this.start();
+      }
+    }
+  };
+
+  /* ══════════════════════════════════════════════════
+     4. RENDERING & INTERACTION
+     ══════════════════════════════════════════════════ */
+  const t = (obj) => {
+    if (!obj) return '';
+    if (state.lang === 'kn') return obj.kn;
+    if (state.lang === 'en') return obj.en;
+    return obj.both || `${obj.kn} / ${obj.en}`;
+  };
+
+  function getTrackTitle(id) {
+    if (id === 'custom') return customAudioName || 'Your Chosen Song';
+    const tr = TRACKS.find(x => x.id === id) || TRACKS[0];
+    return state.lang === 'kn' ? tr.kn : (state.lang === 'en' ? tr.title : `${tr.kn.split(' (')[0]} • ${tr.title}`);
+  }
+
+  function applyTheme(themeId) {
+    state.theme = themeId;
+    document.body.setAttribute('data-theme', themeId);
+    document.querySelectorAll('[data-set-theme]').forEach(btn => {
+      btn.classList.toggle('theme-active', btn.dataset.setTheme === themeId);
+    });
+    saveState();
+    renderMoodOptions();
+    updateTicket();
+  }
+
+  function renderAllText() {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      if (I18N[key]) el.textContent = t(I18N[key]);
+    });
+
+    const her = state.herName.trim();
+    const his = state.hisName.trim();
+
+    document.getElementById('stageTitle').textContent = her
+      ? (state.lang === 'en' ? `For My Dearest ${her}` : `ನನ್ನ ಪ್ರೀತಿಯ ${her}, ಇದು ನಿನಗಾಗಿ`)
+      : (state.lang === 'en' ? 'My Dearest Love, This Is For You' : 'ನನ್ನ ಪ್ರೀತಿಯೇ, ಇದು ನಿನಗಾಗಿ');
+
+    // Today's date
+    const dStr = new Date().toLocaleDateString(state.lang === 'kn' ? 'kn-IN' : 'en-IN', {
+      day: 'numeric', month: 'long', year: 'numeric'
+    });
+    document.getElementById('todayLabel').textContent = dStr;
+
+    // Days together counter if startDate provided
+    const dc = document.getElementById('daysCounter');
+    if (state.startDate) {
+      const diffDays = Math.floor((Date.now() - new Date(state.startDate).getTime()) / 86400000);
+      if (diffDays >= 0 && Number.isFinite(diffDays)) {
+        dc.style.display = 'inline-block';
+        dc.textContent = state.lang === 'kn'
+          ? `ನಮ್ಮ ${diffDays + 1} ಸುಂದರ ದಿನಗಳು ♥`
+          : (state.lang === 'en' ? `Day ${diffDays + 1} of Us ♥` : `ನಮ್ಮ ${diffDays + 1} ದಿನಗಳು • Day ${diffDays + 1} ♥`);
+      } else {
+        dc.style.display = 'none';
+      }
+    } else {
+      dc.style.display = 'none';
+    }
+
+    document.getElementById('salutationLine').textContent = her
+      ? (state.lang === 'en' ? `My dearest ${her},` : `ನನ್ನ ಪ್ರೀತಿಯ ${her},`)
+      : (state.lang === 'en' ? 'My dearest love,' : 'ನನ್ನ ಪ್ರಾಣಪ್ರಿಯೆಗೆ,');
+
+    document.getElementById('heroHeadline').textContent =
+      state.lang === 'en'
+        ? 'Every heartbeat quietly spells your name.'
+        : 'ನನ್ನ ಪ್ರತಿ ಹೃದಯಬಡಿತದಲ್ಲೂ ನಿನ್ನದೇ ಹೆಸರು.';
+
+    document.getElementById('heroSubline').textContent =
+      state.lang === 'both'
+        ? 'Every heartbeat quietly spells your name.'
+        : (state.lang === 'kn' ? 'ನಿನ್ನ ನಗುವೇ ನನ್ನ ಪ್ರಪಂಚದ ಅತಿ ಸುಂದರ ಬೆಳಕು.' : 'Your smile is the softest light in my entire world.');
+
+    // Letter paragraphs
+    const bodyEl = document.getElementById('letterBody');
+    bodyEl.innerHTML = LETTER_PARAGRAPHS.map(p => {
+      if (state.lang === 'kn') return `<p>${p.kn}</p>`;
+      if (state.lang === 'en') return `<p>${p.en}</p>`;
+      return `<p>${p.kn}<span class="alt-lang">${p.en}</span></p>`;
+    }).join('');
+
+    const noteEl = document.getElementById('customNoteDisplay');
+    if (state.customNote.trim()) {
+      noteEl.style.display = 'block';
+      noteEl.textContent = `"${state.customNote.trim()}"`;
+    } else {
+      noteEl.style.display = 'none';
+    }
+
+    document.getElementById('signLabel').textContent =
+      state.lang === 'en' ? 'Always and only yours,' : (state.lang === 'kn' ? 'ಸದಾ ನಿನ್ನವನೇ,' : 'ಸದಾ ನಿನ್ನವನೇ • Always yours,');
+    document.getElementById('signName').textContent = his || (state.lang === 'en' ? 'Your Forever Love' : 'ನಿನ್ನ ಪ್ರೀತಿ ♥');
+
+    document.getElementById('finaleQuestion').textContent =
+      state.lang === 'en'
+        ? 'Will you always keep walking beside me?'
+        : 'ಸದಾ ಹೀಗೇ ನನ್ನ ಜೊತೆ ಇರುವೆಯಾ?';
+
+    // Update language buttons
+    document.querySelectorAll('[data-lang]').forEach(b => {
+      b.classList.toggle('active', b.dataset.lang === state.lang);
+    });
+
+    renderTrackUI();
+    renderReasons();
+    renderChoiceOptions();
+    updateTicket();
+    if (state.answered) showFinaleMessage(state.answered, false);
+  }
+
+  function renderTrackUI() {
+    // Stage tune chips
+    const stageChips = document.getElementById('stageTuneChips');
+    stageChips.innerHTML = TRACKS.map(tr => `
+      <button class="tune-chip ${state.trackId === tr.id ? 'active' : ''}" data-pick-track="${tr.id}">
+        <span>${tr.icon}</span>
+        <span>${state.lang === 'kn' ? tr.kn.split(' (')[0] : tr.title}</span>
+      </button>
+    `).join('');
+    stageChips.querySelectorAll('[data-pick-track]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        engine.selectTrack(btn.dataset.pickTrack, true);
+      });
+    });
+
+    // Main track grid
+    const grid = document.getElementById('trackGrid');
+    grid.innerHTML = TRACKS.map(tr => `
+      <button class="track-card ${state.trackId === tr.id ? 'active' : ''}" data-track-card="${tr.id}">
+        <span class="track-badge">${tr.icon}</span>
+        <span>
+          <div class="track-card-title">${state.lang === 'kn' ? tr.kn : (state.lang === 'en' ? tr.title : tr.title)}</div>
+          <div class="track-card-desc">${state.lang === 'kn' ? tr.desc : (state.lang === 'both' ? tr.kn : tr.desc)}</div>
+        </span>
+      </button>
+    `).join('');
+    grid.querySelectorAll('[data-track-card]').forEach(btn => {
+      btn.addEventListener('click', () => engine.selectTrack(btn.dataset.trackCard, true));
+    });
+
+    updatePlayerUI();
+  }
+
+  function updatePlayerUI() {
+    const title = getTrackTitle(state.trackId);
+    document.getElementById('nowPlayingTitle').textContent = title;
+    document.getElementById('nowPlayingSub').textContent = engine.isPlaying
+      ? (state.lang === 'kn' ? 'ಈಗ ಮಧುರವಾಗಿ ನುಡಿಯುತ್ತಿದೆ ♪' : 'Playing softly for you ♪')
+      : (state.lang === 'kn' ? 'Play ಒತ್ತಿ ಕೇಳಿಸಿಕೋ' : 'Tap play to listen');
+    document.getElementById('miniTrackName').textContent = title;
+
+    const pauseSvg = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
+    const playSvg = '<polygon points="6,4 20,12 6,20"/>';
+    document.getElementById('playIcon').innerHTML = engine.isPlaying ? pauseSvg : playSvg;
+    document.getElementById('miniPlayIcon').innerHTML = engine.isPlaying ? pauseSvg : playSvg;
+  }
+
+  function renderReasons() {
+    const grid = document.getElementById('reasonsGrid');
+    grid.innerHTML = REASONS.map((r, idx) => {
+      const isFlipped = state.flipped.includes(idx);
+      const frontTitle = state.lang === 'kn' ? r.knT : (state.lang === 'en' ? r.enT : `${r.knT}`);
+      const frontHint = state.lang === 'kn' ? 'ಒತ್ತಿ ನೋಡು' : (state.lang === 'en' ? 'Tap to reveal' : r.enT);
+      const backBody = state.lang === 'kn' ? r.knB : (state.lang === 'en' ? r.enB : r.knB);
+      const backTag = state.lang === 'both' ? r.enT : (state.lang === 'kn' ? r.knT : r.enT);
+      return `
+        <button class="flip-card ${isFlipped ? 'flipped' : ''}" data-reason="${idx}" aria-label="Reason ${idx + 1}: ${r.enT}">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div class="flip-num">${r.num}</div>
+              <div class="flip-front-title serif">${frontTitle}</div>
+              <div class="flip-hint">${frontHint} ✦</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="back-tag">${backTag}</div>
+              <p>${backBody}</p>
+            </div>
+          </div>
+        </button>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('[data-reason]').forEach(card => {
+      card.addEventListener('click', (e) => {
+        const idx = Number(card.dataset.reason);
+        card.classList.toggle('flipped');
+        if (!state.flipped.includes(idx)) {
+          state.flipped.push(idx);
+          saveState();
+          spawnBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 14);
+        }
+        updateReasonsProgress();
+      });
+    });
+    updateReasonsProgress();
+  }
+
+  function updateReasonsProgress() {
+    const count = state.flipped.length;
+    document.getElementById('reasonsProgress').textContent = state.lang === 'kn'
+      ? `${count} / 6 ತೆರೆದಿದ್ದೀಯ ♥`
+      : (state.lang === 'en' ? `${count} / 6 uncovered ♥` : `${count} / 6 ತೆರೆದಿದ್ದೀಯ • uncovered ♥`);
+  }
+
+  function renderChoiceOptions() {
+    const dateWrap = document.getElementById('dateOptions');
+    dateWrap.innerHTML = DATE_OPTS.map(o => `
+      <button class="choice-pill ${state.dates.includes(o.id) ? 'selected' : ''}" data-date="${o.id}">
+        <span>${o.icon}</span><span>${state.lang === 'en' ? o.en : (state.lang === 'kn' ? o.kn : o.kn)}</span>
+      </button>
+    `).join('');
+    dateWrap.querySelectorAll('[data-date]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const id = btn.dataset.date;
+        if (state.dates.includes(id)) {
+          if (state.dates.length > 1) state.dates = state.dates.filter(x => x !== id);
+        } else {
+          state.dates.push(id);
+          spawnBurst(e.clientX, e.clientY, 8);
+        }
+        btn.classList.toggle('selected', state.dates.includes(id));
+        saveState();
+        updateTicket();
+      });
+    });
+
+    const giftWrap = document.getElementById('giftOptions');
+    giftWrap.innerHTML = GIFT_OPTS.map(o => `
+      <button class="choice-pill ${state.gifts.includes(o.id) ? 'selected' : ''}" data-gift="${o.id}">
+        <span>${o.icon}</span><span>${state.lang === 'en' ? o.en : o.kn}</span>
+      </button>
+    `).join('');
+    giftWrap.querySelectorAll('[data-gift]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const id = btn.dataset.gift;
+        if (state.gifts.includes(id)) {
+          if (state.gifts.length > 1) state.gifts = state.gifts.filter(x => x !== id);
+        } else {
+          state.gifts.push(id);
+          spawnBurst(e.clientX, e.clientY, 8);
+        }
+        btn.classList.toggle('selected', state.gifts.includes(id));
+        saveState();
+        updateTicket();
+      });
+    });
+
+    renderMoodOptions();
+  }
+
+  function renderMoodOptions() {
+    const moodWrap = document.getElementById('moodOptions');
+    moodWrap.innerHTML = MOOD_OPTS.map(o => `
+      <button class="choice-pill ${state.theme === o.id ? 'selected' : ''}" data-mood="${o.id}">
+        <span>${o.icon}</span><span>${state.lang === 'en' ? o.en : o.kn}</span>
+      </button>
+    `).join('');
+    moodWrap.querySelectorAll('[data-mood]').forEach(btn => {
+      btn.addEventListener('click', () => applyTheme(btn.dataset.mood));
+    });
+  }
+
+  function getSelectedLabels(list, ids) {
+    return list.filter(x => ids.includes(x.id))
+      .map(x => `${x.icon} ${state.lang === 'en' ? x.en : x.kn}`)
+      .join(', ') || '—';
+  }
+
+  function updateTicket() {
+    document.getElementById('ticketSong').textContent = getTrackTitle(state.trackId);
+    document.getElementById('ticketDate').textContent = getSelectedLabels(DATE_OPTS, state.dates);
+    document.getElementById('ticketGift').textContent = getSelectedLabels(GIFT_OPTS, state.gifts);
+    const mood = MOOD_OPTS.find(m => m.id === state.theme) || MOOD_OPTS[0];
+    document.getElementById('ticketMood').textContent = `${mood.icon} ${state.lang === 'en' ? mood.en : mood.kn}`;
+    const initials = (state.herName.trim().slice(0, 2) || 'US').toUpperCase();
+    document.getElementById('ticketCode').textContent = `PREETI-${initials}-${new Date().getFullYear()}`;
+  }
+
+  function showFinaleMessage(kind, celebrate = true) {
+    state.answered = kind;
+    saveState();
+    const box = document.getElementById('finaleResponse');
+    const title = document.getElementById('responseTitle');
+    const text = document.getElementById('responseText');
+    if (kind === 'yes') {
+      title.textContent = state.lang === 'en'
+        ? 'You just made my whole heart glow! ❤️'
+        : 'ನನ್ನ ಇಡೀ ಜಗತ್ತನ್ನೇ ಗೆದ್ದೆ ನೀನು! ❤️';
+      text.textContent = state.lang === 'en'
+        ? 'Thank you for choosing me. Every song, every sunset, and every promise on this page is officially yours forever.'
+        : 'ನನ್ನನ್ನು ಆಯ್ಕೆ ಮಾಡಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು. ಈ ಪತ್ರದಲ್ಲಿನ ಪ್ರತಿಯೊಂದು ರಾಗ, ಕನಸು ಮತ್ತು ವಚನವೂ ಇಂದಿನಿಂದ ಸದಾ ನಿನ್ನದೇ!';
+      if (celebrate) {
+        engine.playChimeFlourish();
+        for (let k = 0; k < 5; k++) {
+          setTimeout(() => spawnBurst(
+            window.innerWidth * (0.2 + Math.random() * 0.6),
+            window.innerHeight * (0.3 + Math.random() * 0.35),
+            26
+          ), k * 190);
+        }
+      }
+    } else {
+      title.textContent = state.lang === 'en'
+        ? 'Sending the warmest, longest hug right now 🤗'
+        : 'ನಿನ್ನತ್ತ ನನ್ನ ಅತ್ಯಂತ ಬೆಚ್ಚಗಿನ ಅಪ್ಪುಗೆ ಕಳುಹಿಸುತ್ತಿದ್ದೇನೆ 🤗';
+      text.textContent = state.lang === 'en'
+        ? 'Hold on tight for a few seconds… whenever you feel ready, my heart and that first button are right here waiting for you.'
+        : 'ಕಣ್ಣು ಮುಚ್ಚಿ ಒಂದು ಕ್ಷಣ ಆ ಅಪ್ಪುಗೆಯನ್ನು ಅನುಭವಿಸು… ನಿನ್ನ ಮನಸ್ಸಿಗೆ ಸರಿ ಅನಿಸಿದಾಗ ಪಕ್ಕದ ಬಟನ್ ಒತ್ತು!';
+      if (celebrate) spawnBurst(window.innerWidth / 2, window.innerHeight * 0.65, 22);
+    }
+    box.classList.add('show');
+  }
+
+  /* ══════════════════════════════════════════════════
+     5. COPY REPLY & DOWNLOAD PNG KEEPSAKE TICKET
+     ══════════════════════════════════════════════════ */
+  function copyTicketReply() {
+    const mood = MOOD_OPTS.find(m => m.id === state.theme) || MOOD_OPTS[0];
+    const msg = [
+      '💌 ನನ್ನ ಆಯ್ಕೆಯ ಪ್ರೀತಿಯ ಪತ್ರದ ಉತ್ತರ:',
+      `🎵 ಹಾಡು: ${getTrackTitle(state.trackId)}`,
+      `🌹 ಮುಂದಿನ ಭೇಟಿ: ${getSelectedLabels(DATE_OPTS, state.dates)}`,
+      `🎁 ಉಡುಗೊರೆ: ${getSelectedLabels(GIFT_OPTS, state.gifts)}`,
+      `✨ ವಾತಾವರಣ: ${mood.icon} ${mood.kn}`,
+      state.answered === 'yes' ? '❤️ ಹೌದು, ಸದಾ ನಿನ್ನ ಜೊತೆಯೇ!' : '🤗 ಮೊದಲು ಒಂದು ಬೆಚ್ಚಗಿನ ಅಪ್ಪುಗೆ ಬೇಕು!'
+    ].join('\n');
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg).then(() => showToast('Copied! Now paste & send on WhatsApp 💌'))
+        .catch(() => fallbackCopy(msg));
+    } else {
+      fallbackCopy(msg);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast('Copied! Now paste & send 💌'); } catch (_) { showToast('Please copy manually'); }
+    document.body.removeChild(ta);
+  }
+
+  function downloadTicketPNG() {
+    const c = document.createElement('canvas');
+    c.width = 1080;
+    c.height = 640;
+    const ctx = c.getContext('2d');
+    const cs = getComputedStyle(document.body);
+    const bgA = cs.getPropertyValue('--bg-grad-a').trim() || '#fdf8f4';
+    const bgB = cs.getPropertyValue('--bg-grad-b').trim() || '#f3dfd8';
+    const ink = cs.getPropertyValue('--ink').trim() || '#351822';
+    const muted = cs.getPropertyValue('--ink-muted').trim() || '#8b6872';
+    const accent = cs.getPropertyValue('--accent').trim() || '#b84a62';
+    const gold = cs.getPropertyValue('--gold').trim() || '#a98140';
+
+    const grad = ctx.createLinearGradient(0, 0, 1080, 640);
+    grad.addColorStop(0, bgA);
+    grad.addColorStop(1, bgB);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 1080, 640);
+
+    // Inner dashed stationery frame
+    ctx.strokeStyle = gold;
+    ctx.lineWidth = 3;
+    ctx.setLineDash([12, 8]);
+    ctx.strokeRect(42, 42, 996, 556);
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = accent;
+    ctx.font = '700 40px Georgia, serif';
+    ctx.fillText('Love Promise Ticket  ♥', 88, 130);
+
+    ctx.fillStyle = gold;
+    ctx.font = '600 20px monospace';
+    ctx.fillText(document.getElementById('ticketCode').textContent, 88, 168);
+
+    const rows = [
+      ['FOR', state.herName.trim() || 'My Dearest Love'],
+      ['CHOSEN SONG', getTrackTitle(state.trackId)],
+      ['NEXT DATE', DATE_OPTS.filter(x => state.dates.includes(x.id)).map(x => x.en).join(', ')],
+      ['PROMISE GIFT', GIFT_OPTS.filter(x => state.gifts.includes(x.id)).map(x => x.en).join(', ')],
+      ['FROM', state.hisName.trim() || 'Always Yours']
+    ];
+    let y = 248;
+    rows.forEach(([k, v]) => {
+      ctx.fillStyle = muted;
+      ctx.font = '700 16px sans-serif';
+      ctx.fillText(k, 88, y);
+      ctx.fillStyle = ink;
+      ctx.font = '600 28px Georgia, serif';
+      ctx.fillText(v.slice(0, 52), 88, y + 36);
+      y += 74;
+    });
+
+    const link = document.createElement('a');
+    link.download = 'love-promise-ticket.png';
+    link.href = c.toDataURL('image/png');
+    link.click();
+    showToast('Saved keepsake card PNG ✨');
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+  }
+
+  /* ══════════════════════════════════════════════════
+     6. AMBIENT PETALS + BURST + LIVE AUDIO VISUALIZER
+     ══════════════════════════════════════════════════ */
+  const ambCanvas = document.getElementById('ambientCanvas');
+  const ambCtx = ambCanvas.getContext('2d');
+  const burstCanvas = document.getElementById('burstCanvas');
+  const burstCtx = burstCanvas.getContext('2d');
+  const vizCanvas = document.getElementById('vizCanvas');
+  const vizCtx = vizCanvas.getContext('2d');
+
+  let petals = [];
+  let sparks = [];
+
+  function resizeCanvases() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    [ambCanvas, burstCanvas].forEach(cv => {
+      cv.width = window.innerWidth * dpr;
+      cv.height = window.innerHeight * dpr;
+      cv.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+    });
+  }
+
+  function initPetals() {
+    const count = Math.min(34, Math.max(16, Math.floor(window.innerWidth / 44)));
+    petals = Array.from({ length: count }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: 4 + Math.random() * 6.5,
+      vy: 0.35 + Math.random() * 0.65,
+      vx: (Math.random() - 0.5) * 0.38,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.025,
+      sway: Math.random() * Math.PI * 2,
+      cIdx: Math.floor(Math.random() * 3),
+      kind: Math.random() > 0.72 ? 'dot' : 'petal'
+    }));
+  }
+
+  function spawnBurst(x, y, count = 16) {
+    const cs = getComputedStyle(document.body);
+    const colors = [
+      cs.getPropertyValue('--accent').trim(),
+      cs.getPropertyValue('--gold').trim(),
+      '#f2b6c1'
+    ];
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+      const spd = 2.2 + Math.random() * 4.5;
+      sparks.push({
+        x, y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 1.6,
+        life: 1,
+        decay: 0.016 + Math.random() * 0.014,
+        size: 5 + Math.random() * 6,
+        color: colors[i % colors.length],
+        heart: i % 2 === 0
+      });
+    }
+  }
+
+  function drawMiniHeart(ctx, x, y, s, color) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(0, s * 0.3);
+    ctx.bezierCurveTo(-s * 0.6, -s * 0.25, -s * 1.1, s * 0.35, 0, s * 1.05);
+    ctx.bezierCurveTo(s * 1.1, s * 0.35, s * 0.6, -s * 0.25, 0, s * 0.3);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  const freqBuf = new Uint8Array(32);
+
+  function animate() {
+    const cs = getComputedStyle(document.body);
+    const pColors = [
+      cs.getPropertyValue('--petal-1').trim(),
+      cs.getPropertyValue('--petal-2').trim(),
+      cs.getPropertyValue('--petal-3').trim()
+    ];
+
+    // Ambient falling petals
+    ambCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    for (const p of petals) {
+      p.sway += 0.014;
+      p.x += p.vx + Math.sin(p.sway) * 0.32;
+      p.y += p.vy;
+      p.rot += p.vrot;
+      if (p.y > window.innerHeight + 20) { p.y = -18; p.x = Math.random() * window.innerWidth; }
+      if (p.x > window.innerWidth + 20) p.x = -18;
+      if (p.x < -20) p.x = window.innerWidth + 18;
+
+      ambCtx.save();
+      ambCtx.translate(p.x, p.y);
+      ambCtx.rotate(p.rot);
+      ambCtx.fillStyle = pColors[p.cIdx];
+      if (p.kind === 'dot') {
+        ambCtx.beginPath();
+        ambCtx.arc(0, 0, p.r * 0.42, 0, Math.PI * 2);
+        ambCtx.fill();
+      } else {
+        ambCtx.beginPath();
+        ambCtx.ellipse(0, 0, p.r, p.r * 0.56, 0, 0, Math.PI * 2);
+        ambCtx.fill();
+      }
+      ambCtx.restore();
+    }
+
+    // Burst hearts/sparkles
+    if (sparks.length) {
+      burstCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx; s.y += s.vy; s.vy += 0.09; s.life -= s.decay;
+        if (s.life <= 0) { sparks.splice(i, 1); continue; }
+        burstCtx.globalAlpha = Math.max(0, s.life);
+        if (s.heart) drawMiniHeart(burstCtx, s.x, s.y, s.size, s.color);
+        else {
+          burstCtx.fillStyle = s.color;
+          burstCtx.beginPath();
+          burstCtx.arc(s.x, s.y, s.size * 0.42, 0, Math.PI * 2);
+          burstCtx.fill();
+        }
+      }
+      burstCtx.globalAlpha = 1;
+    }
+
+    // Live audio visualizer bars
+    vizCtx.clearRect(0, 0, vizCanvas.width, vizCanvas.height);
+    const bars = 20;
+    const barW = 7;
+    const gap = 7;
+    const accent = cs.getPropertyValue('--accent').trim() || '#b84a62';
+    const hasAudio = engine.analyser && engine.isPlaying;
+    if (hasAudio) engine.analyser.getByteFrequencyData(freqBuf);
+    const nowT = performance.now() / 360;
+    for (let i = 0; i < bars; i++) {
+      let val = hasAudio ? (freqBuf[i % 16] / 255) : 0.1;
+      if (hasAudio && val < 0.08) val = 0.08 + 0.14 * Math.abs(Math.sin(nowT + i * 0.45));
+      const h = Math.max(6, val * 58);
+      const x = i * (barW + gap) + 4;
+      const y = (vizCanvas.height - h) / 2;
+      vizCtx.fillStyle = accent;
+      vizCtx.globalAlpha = engine.isPlaying ? (0.45 + val * 0.55) : 0.28;
+      vizCtx.beginPath();
+      vizCtx.roundRect(x, y, barW, h, 4);
+      vizCtx.fill();
+    }
+    vizCtx.globalAlpha = 1;
+
+    requestAnimationFrame(animate);
+  }
+
+  /* ══════════════════════════════════════════════════
+     7. WIRE EVENTS & INIT
+     ══════════════════════════════════════════════════ */
+  // Envelope Open
+  document.getElementById('openEnvelopeBtn').addEventListener('click', () => {
+    const wrap = document.getElementById('openEnvelopeBtn');
+    if (wrap.classList.contains('opening')) return;
+    wrap.classList.add('opening');
+    spawnBurst(window.innerWidth / 2, window.innerHeight * 0.46, 30);
+    engine.start();
+
+    setTimeout(() => {
+      document.getElementById('envelopeStage').classList.add('opened');
+      document.getElementById('mainPage').classList.add('visible');
+      document.getElementById('miniPlayer').classList.add('visible');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }, 680);
+  });
+
+  // Language buttons
+  document.querySelectorAll('[data-lang]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.lang = btn.dataset.lang;
+      saveState();
+      renderAllText();
+    });
+  });
+
+  // Theme buttons
+  document.querySelectorAll('[data-set-theme]').forEach(btn => {
+    btn.addEventListener('click', () => applyTheme(btn.dataset.setTheme));
+  });
+
+  // Audio controls
+  document.getElementById('playPauseBtn').addEventListener('click', () => engine.toggle());
+  document.getElementById('miniPlayBtn').addEventListener('click', () => engine.toggle());
+  document.getElementById('miniNextBtn').addEventListener('click', () => {
+    const ids = TRACKS.map(t => t.id);
+    if (customAudioEl) ids.push('custom');
+    const next = ids[(ids.indexOf(state.trackId) + 1) % ids.length];
+    engine.selectTrack(next, true);
+    showToast(`Now playing: ${getTrackTitle(next)} ♪`);
+  });
+  document.getElementById('volumeSlider').addEventListener('input', (e) => {
+    engine.setVolume(parseFloat(e.target.value));
+  });
+
+  // Upload custom song
+  document.getElementById('customAudioInput').addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    if (!customAudioEl) {
+      customAudioEl = new Audio();
+      customAudioEl.loop = true;
+    }
+    const url = URL.createObjectURL(file);
+    customAudioEl.src = url;
+    customAudioName = file.name.replace(/\.[^.]+$/, '');
+    document.getElementById('uploadStatus').textContent = `Loaded: ${customAudioName} ♪`;
+    try {
+      engine.init();
+      if (engine.ctx && !customMediaNode) {
+        customMediaNode = engine.ctx.createMediaElementSource(customAudioEl);
+        customMediaNode.connect(engine.analyser);
+      }
+    } catch (_) {}
+    engine.selectTrack('custom', true);
+    showToast(`Playing your song: ${customAudioName} ♪`);
+  });
+
+  // Ticket actions & finale
+  document.getElementById('copyReplyBtn').addEventListener('click', copyTicketReply);
+  document.getElementById('downloadCardBtn').addEventListener('click', downloadTicketPNG);
+  document.getElementById('yesBtn').addEventListener('click', () => showFinaleMessage('yes', true));
+  document.getElementById('hugBtn').addEventListener('click', () => showFinaleMessage('hug', true));
+
+  // Personalize modal
+  const editModal = document.getElementById('editModal');
+  document.getElementById('openEditBtn').addEventListener('click', () => {
+    document.getElementById('inputHerName').value = state.herName;
+    document.getElementById('inputHisName').value = state.hisName;
+    document.getElementById('inputStartDate').value = state.startDate;
+    document.getElementById('inputCustomNote').value = state.customNote;
+    editModal.classList.add('open');
+  });
+  document.getElementById('closeEditBtn').addEventListener('click', () => editModal.classList.remove('open'));
+  editModal.addEventListener('click', (e) => { if (e.target === editModal) editModal.classList.remove('open'); });
+  document.getElementById('saveEditBtn').addEventListener('click', () => {
+    state.herName = document.getElementById('inputHerName').value.trim();
+    state.hisName = document.getElementById('inputHisName').value.trim();
+    state.startDate = document.getElementById('inputStartDate').value;
+    state.customNote = document.getElementById('inputCustomNote').value.trim();
+    saveState();
+    renderAllText();
+    editModal.classList.remove('open');
+    showToast('Letter personalized with love ✨');
+  });
+  document.getElementById('copyShareLinkBtn').addEventListener('click', () => {
+    const payload = {
+      herName: document.getElementById('inputHerName').value.trim(),
+      hisName: document.getElementById('inputHisName').value.trim(),
+      startDate: document.getElementById('inputStartDate').value,
+      customNote: document.getElementById('inputCustomNote').value.trim(),
+      theme: state.theme,
+      trackId: state.trackId
+    };
+    const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+    const url = `${location.href.split('#')[0]}#c=${encoded}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => showToast('Personalized link copied!'))
+        .catch(() => fallbackCopy(url));
+    } else {
+      fallbackCopy(url);
+    }
+  });
+
+  // Boot
+  window.addEventListener('resize', () => { resizeCanvases(); initPetals(); });
+  resizeCanvases();
+  initPetals();
+  applyTheme(state.theme);
+  renderAllText();
+  animate();
+})();
+</script>
+</body>
+</html>
