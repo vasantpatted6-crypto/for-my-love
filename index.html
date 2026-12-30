@@ -982,6 +982,100 @@
     color: var(--ink-muted);
   }
 
+  /* ── Curated Soulful Hindi Playlist Shelf ── */
+  .hindi-shelf {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+  .hindi-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .hindi-head h3 {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .hindi-head small {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .hindi-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 9px;
+  }
+  .hindi-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: var(--glass-strong);
+    border: 1px solid var(--border);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .hindi-item:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+  .hindi-meta {
+    min-width: 0;
+  }
+  .hindi-meta strong {
+    display: block;
+    font-size: 13px;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hindi-meta small {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hindi-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .ext-pill {
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    color: var(--ink);
+    background: var(--glass-soft);
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .ext-pill:hover {
+    background: var(--accent-grad);
+    border-color: transparent;
+    color: var(--accent-contrast);
+  }
+  .ext-pill.sp:hover {
+    background: #1db954;
+    color: #fff;
+  }
+  .ext-pill.yt:hover {
+    background: #e53935;
+    color: #fff;
+  }
+
   /* ── Choice Picker & Promise Ticket ── */
   .choice-group + .choice-group {
     margin-top: 18px;
@@ -1485,7 +1579,7 @@
     <div class="section-head">
       <div class="section-eyebrow" data-i18n="musicEyebrow">ಆಯ್ಕೆ ನಿನಗೆ • Your Soundtrack</div>
       <h2 class="section-title serif" data-i18n="musicTitle">ನಿನ್ನ ಇಷ್ಟದ ರಾಗ ಆರಿಸು 🎶</h2>
-      <p class="section-desc" data-i18n="musicDesc">4 ಮಧುರ ರಾಗಗಳಿವೆ — ಅಥವಾ ನಿನ್ನ ಫೋನ್‌ನ favorite song ಕೂಡ ಹಾಕಬಹುದು!</p>
+      <p class="section-desc" data-i18n="musicDesc">7 ಮಧುರ ರಾಗಗಳಿವೆ (Hindi Soulful vibes ಸೇರಿದಂತೆ!) — ಅಥವಾ ಕೆಳಗಿನ Hindi songs ತೆರೆಯಿರಿ / ನಿನ್ನದೇ ಹಾಡು ಹಾಕು!</p>
     </div>
 
     <div class="glass-card" style="padding: 22px;">
@@ -1510,11 +1604,19 @@
       <div class="track-grid" id="trackGrid"></div>
 
       <div class="upload-strip">
-        <span id="uploadSongLabel" data-i18n="uploadHint">ನಿನ್ನ favorite ಕನ್ನಡ/ಫಿಲ್ಮ್ ಹಾಡು ಬೇಕಾ?</span>
+        <span id="uploadSongLabel" data-i18n="uploadHint">ನಿನ್ನ favorite Hindi / Kannada MP3 ಹಾಡು ಇದೆಯಾ?</span>
         <label class="chip" style="border-style:dashed; border-color:var(--accent); color:var(--accent);">
           🎵 <span data-i18n="uploadSongBtn">ನಿನ್ನದೇ ಹಾಡು ಹಾಕು</span>
           <input type="file" id="customAudioInput" accept="audio/*" hidden />
         </label>
+      </div>
+
+      <div class="hindi-shelf" aria-label="Best Soulful Hindi Songs">
+        <div class="hindi-head">
+          <h3 class="serif" data-i18n="hindiShelfTitle">💖 Best Soulful Hindi Songs (1-Tap Listen)</h3>
+          <small data-i18n="hindiShelfSub">YouTube / Spotify ನಲ್ಲಿ ತಕ್ಷಣ ಕೇಳು!</small>
+        </div>
+        <div class="hindi-list" id="hindiList"></div>
       </div>
     </div>
   </section>
@@ -1651,9 +1753,15 @@
     gardenDesc: { kn: 'ಒಂದೊಂದು ಹೂವಿನಲ್ಲೂ ನಿನಗಾಗಿ ಒಂದು sweet & inspiring ಮಾತು ಇದೆ.', en: 'Each flower blooms open with a sweet, inspiring thought just for you.', both: 'Each flower blooms with a sweet inspiring message!' },
     musicEyebrow: { kn: 'ಆಯ್ಕೆ ನಿನಗೆ', en: 'Your Soundtrack', both: 'ಆಯ್ಕೆ ನಿನಗೆ • Your Soundtrack' },
     musicTitle: { kn: 'ನಿನ್ನ ಇಷ್ಟದ ರಾಗ ಆರಿಸು 🎶', en: 'Choose Your Melody 🎶', both: 'ನಿನ್ನ ಇಷ್ಟದ ರಾಗ ಆರಿಸು 🎶' },
-    musicDesc: { kn: '4 ಮಧುರ ರಾಗಗಳಿವೆ — ಅಥವಾ ನಿನ್ನ ಫೋನ್‌ನ favorite song ಕೂಡ ಹಾಕಬಹುದು!', en: 'Pick from 4 romantic tunes — or play any favorite song from your phone!', both: '4 ರಾಗಗಳಿವೆ — ಅಥವಾ ನಿನ್ನ favorite song ಹಾಕು!' },
-    uploadHint: { kn: 'ನಿನ್ನ favorite ಕನ್ನಡ/ಫಿಲ್ಮ್ ಹಾಡು ಬೇಕಾ?', en: 'Want your own favorite song?', both: 'ನಿನ್ನ favorite ಹಾಡು ಬೇಕಾ?' },
+    musicDesc: {
+      kn: '7 ಮಧುರ ರಾಗಗಳಿವೆ (Hindi Soulful vibes ಸೇರಿದಂತೆ!) — ಅಥವಾ ಕೆಳಗಿನ Hindi songs ತೆರೆಯಿರಿ / ನಿನ್ನದೇ ಹಾಡು ಹಾಕು!',
+      en: '7 soulful melodies (including Bollywood-raga vibes!) — or open the Hindi classics below / upload your own MP3!',
+      both: '7 ಮಧುರ ರಾಗಗಳಿವೆ (Hindi Soulful vibes!) — ಅಥವಾ ಕೆಳಗಿನ Hindi songs ಕೇಳು!'
+    },
+    uploadHint: { kn: 'ನಿನ್ನ favorite Hindi / Kannada MP3 ಹಾಡು ಇದೆಯಾ?', en: 'Have your own favorite Hindi MP3?', both: 'ನಿನ್ನ favorite Hindi / Kannada MP3 ಇದೆಯಾ?' },
     uploadSongBtn: { kn: 'ನಿನ್ನದೇ ಹಾಡು ಹಾಕು', en: 'Upload Song', both: 'ನಿನ್ನದೇ ಹಾಡು ಹಾಕು' },
+    hindiShelfTitle: { kn: '💖 Best Soulful Hindi Songs (1-Tap Listen)', en: '💖 Best Soulful Hindi Songs (1-Tap Listen)', both: '💖 Best Soulful Hindi Songs (1-Tap)' },
+    hindiShelfSub: { kn: 'YouTube / Spotify ನಲ್ಲಿ ತಕ್ಷಣ ಕೇಳು!', en: 'Tap YT or Spotify to play the full vocal song!', both: 'YouTube / Spotify ನಲ್ಲಿ ತಕ್ಷಣ ಕೇಳು!' },
     choiceEyebrow: { kn: 'ಆಯ್ಕೆ ನಿನಗೇ ಬಿಟ್ಟಿದ್ದೇನೆ', en: 'Your Choice, Always', both: 'ಆಯ್ಕೆ ನಿನಗೇ ಬಿಟ್ಟಿದ್ದೇನೆ • Your Choice' },
     choiceTitle: { kn: 'ನಮ್ಮ ಮುಂದಿನ ಕ್ಷಣ ಹೇಗಿರಲಿ?', en: 'Plan Our Next Magical Moment', both: 'ನಮ್ಮ ಮುಂದಿನ ಕ್ಷಣ ಹೇಗಿರಲಿ?' },
     choiceDesc: { kn: 'ಇಲ್ಲಿ ಎಲ್ಲವೂ ನಿನ್ನ ಇಷ್ಟ — ಆರಿಸಿದ ತಕ್ಷಣ ನಿನ್ನ ಫೋಟೋ ಸಮೇತ ವಚನ ಪತ್ರ ready ಆಗುತ್ತದೆ!', en: 'Pick what your heart loves — download a keepsake card with your photo!', both: 'ಆರಿಸು — download card with your photo included!' },
@@ -1718,10 +1826,26 @@
   ];
 
   const TRACKS = [
+    { id: 'yaman', icon: '🪔', title: 'Shaam Ki Dua (Raag Yaman)', sub: 'Soulful Bollywood evening flute & piano' },
+    { id: 'baarish', icon: '🌧️', title: 'Baarish Ki Yaadein', sub: 'Nostalgic Hindi rain ballad piano' },
+    { id: 'chandni', icon: '🌙', title: 'Chandni Raat', sub: 'Dreamy midnight romantic harp & bells' },
     { id: 'mohanam', icon: '🪈', title: 'Kanasina Raaga', sub: 'Mohanam Raga bansuri flute' },
     { id: 'piano', icon: '🎹', title: 'Neene Nanna Preethi', sub: 'Felt piano & warm strings' },
     { id: 'musicbox', icon: '❄️', title: 'Hunnime Snow Waltz', sub: 'Sparkling celesta music box' },
     { id: 'harp', icon: '🎶', title: 'Hridaya Geethe', sub: 'Tender acoustic harp' }
+  ];
+
+  const HINDI_SONGS = [
+    { title: 'Tum Hi Ho', artist: 'Arijit Singh • Aashiqui 2', q: 'Tum Hi Ho Aashiqui 2 Arijit Singh' },
+    { title: 'Agar Tum Saath Ho', artist: 'Alka Yagnik, Arijit • Tamasha', q: 'Agar Tum Saath Ho Tamasha' },
+    { title: 'Kesariya', artist: 'Arijit Singh • Brahmāstra', q: 'Kesariya Brahmastra Arijit Singh' },
+    { title: 'Raataan Lambiyan', artist: 'Jubin Nautiyal, Asees • Shershaah', q: 'Raataan Lambiyan Shershaah' },
+    { title: 'Apna Bana Le', artist: 'Arijit Singh • Bhediya', q: 'Apna Bana Le Bhediya Arijit Singh' },
+    { title: 'Tera Ban Jaunga', artist: 'Akhil Sachdeva, Tulsi • Kabir Singh', q: 'Tera Ban Jaunga Kabir Singh' },
+    { title: 'Shayad', artist: 'Arijit Singh • Love Aaj Kal', q: 'Shayad Love Aaj Kal Arijit Singh' },
+    { title: 'Pee Loon', artist: 'Mohit Chauhan • OUATIM', q: 'Pee Loon Mohit Chauhan' },
+    { title: 'Tujh Mein Rab Dikhta Hai', artist: 'Roop Kumar • RNBDJ', q: 'Tujh Mein Rab Dikhta Hai' },
+    { title: 'Hawayein', artist: 'Arijit Singh • Jab Harry Met Sejal', q: 'Hawayein Arijit Singh' }
   ];
 
   /* ══════════════════════════════════════════════
@@ -1732,7 +1856,7 @@
     theme: 'sunset',
     fx: 'mix',
     frame: 'heart',
-    trackId: 'mohanam',
+    trackId: 'yaman',
     herName: '',
     hisName: '',
     startDate: '',
@@ -1914,6 +2038,55 @@
     tick() {
       if (!this.playing || state.trackId === 'custom') return;
       const i = this.step;
+      if (state.trackId === 'yaman') {
+        // Raag Yaman (C D E F# G A B) — classic deeply soulful Hindi evening love raga
+        // Scale centered on D: D(62) E(64) F#(66) G#(68) A(69) B(71) C#(73) D(74) E(76) F#(78)
+        const b = 0.58;
+        const p = [
+          [71,2,null],[73,1,71],[74,2,73],[76,2,74],[78,3,76],
+          [80,2,78],[81,3,80],[78,2,81],[76,2,78],[74,2,76],[73,1,74],[71,3,73],
+          [74,2,null],[76,2,74],[78,2,76],[81,2,78],[83,2,81],[81,2,83],
+          [80,2,81],[78,2,80],[76,2,78],[74,3,76]
+        ];
+        const n = p[i % p.length];
+        if (i % 6 === 0) this.pad([50,57,62,66], b * 6.8, 0.044);
+        if (i % 2 === 0) this.piano(i % 6 === 0 ? 50 : (i % 4 === 0 ? 57 : 62), b * 2.1, 0.11);
+        this.flute(n[0], b * n[1] * 0.96, 0.25, n[2]);
+        this.step++; this.timer = setTimeout(() => this.tick(), b * n[1] * 1000);
+        return;
+      }
+      if (state.trackId === 'baarish') {
+        // Nostalgic Bollywood rainy-night ballad in A minor (Am -> F -> C -> G)
+        const s = 0.42;
+        const bars = [
+          { ch:[57,60,64], b:45, a:[64,69,72,69], m:[76,0,74,0,72,0,69,0] },
+          { ch:[53,57,60], b:41, a:[60,65,69,65], m:[72,0,74,0,76,0,72,0] },
+          { ch:[48,55,60], b:48, a:[60,64,67,64], m:[79,0,76,0,74,0,72,0] },
+          { ch:[55,59,62], b:43, a:[59,62,67,62], m:[74,0,0,72,71,0,67,0] }
+        ];
+        const bar = bars[Math.floor(i / 8) % bars.length], pos = i % 8;
+        if (pos === 0) { this.piano(bar.b, s * 7.2, 0.22); this.pad(bar.ch, s * 7.8, 0.052); }
+        if (pos % 2 === 0) this.harp(bar.a[pos / 2], s * 3.1, 0.14);
+        if (bar.m[pos]) this.piano(bar.m[pos], s * 3.0, 0.24);
+        this.step++; this.timer = setTimeout(() => this.tick(), s * 1000);
+        return;
+      }
+      if (state.trackId === 'chandni') {
+        // Dreamy midnight Indian romance — warm harp arpeggios + floating celesta melody
+        const s = 0.40;
+        const bars = [
+          { a:[52,59,64,68,71,68,64,59], m:[76,0,0,75,76,0,71,0] },
+          { a:[49,56,61,64,68,64,61,56], m:[73,0,76,0,75,0,71,0] },
+          { a:[45,52,57,61,64,61,57,52], m:[76,0,78,0,76,0,73,0] },
+          { a:[47,54,59,63,66,63,59,54], m:[75,0,0,73,71,0,68,0] }
+        ];
+        const bar = bars[Math.floor(i / 8) % bars.length], pos = i % 8;
+        this.harp(bar.a[pos], 1.7, pos === 0 ? 0.21 : 0.14);
+        if (pos === 0) this.pad([bar.a[1], bar.a[2], bar.a[3]], s * 7.8, 0.044);
+        if (bar.m[pos]) this.bell(bar.m[pos], 2.0, 0.16);
+        this.step++; this.timer = setTimeout(() => this.tick(), s * 1000);
+        return;
+      }
       if (state.trackId === 'mohanam') {
         const b = 0.62;
         const p = [[74,2,null],[76,1,74],[78,2,76],[81,3,78],[83,2,81],[81,1,null],[78,2,81],[76,2,78],[74,1,null],[78,2,74],[81,2,78],[86,3,81],[83,2,86],[81,2,83],[78,2,81],[76,1,78],[74,3,76]];
@@ -1976,7 +2149,7 @@
       if (customAudioEl) customAudioEl.pause();
       clearTimeout(this.timer);
       this.playing = true; this.step = 0;
-      if (state.trackId === 'mohanam') this.startDrones(); else this.stopDrones();
+      if (state.trackId === 'mohanam' || state.trackId === 'yaman') this.startDrones(); else this.stopDrones();
       this.tick(); updatePlayerUI();
     },
 
@@ -2417,6 +2590,26 @@
       </button>
     `).join('');
     grid.querySelectorAll('[data-tr]').forEach(b => b.addEventListener('click', () => audio.select(b.dataset.tr, true)));
+
+    const hList = document.getElementById('hindiList');
+    if (hList) {
+      hList.innerHTML = HINDI_SONGS.map(song => {
+        const q = encodeURIComponent(song.q);
+        return `
+          <div class="hindi-item">
+            <div class="hindi-meta">
+              <strong>🎵 ${song.title}</strong>
+              <small>${song.artist}</small>
+            </div>
+            <div class="hindi-actions">
+              <a class="ext-pill yt" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener noreferrer">YT ▶</a>
+              <a class="ext-pill sp" href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener noreferrer">Spotify</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+      hList.querySelectorAll('a').forEach(a => a.addEventListener('click', () => audio.pause()));
+    }
     updatePlayerUI();
   }
 
