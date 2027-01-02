@@ -1088,6 +1088,93 @@
     background: #1db954;
     color: #fff;
   }
+  /* ── In-Page Embedded Song Player (stays inside greeting!) ── */
+  .embed-player {
+    display: none;
+    margin-bottom: 16px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1.5px solid var(--accent);
+    background: #140b10;
+    box-shadow: var(--shadow);
+    transition: all 0.35s ease;
+  }
+  .embed-player.show { display: block; }
+  .embed-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    background: linear-gradient(90deg, rgba(224,62,107,0.22), rgba(244,124,84,0.18));
+    color: #fff6f2;
+    font-size: 12.5px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  .embed-bar-title {
+    min-width: 0;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .embed-bar-btns {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .embed-ctrl {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  .embed-ctrl:hover { background: rgba(255,255,255,0.26); }
+  .embed-frame-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #0d070a;
+    transition: height 0.3s ease, aspect-ratio 0.3s ease;
+  }
+  .embed-player.compact .embed-frame-wrap {
+    aspect-ratio: auto;
+    height: 92px;
+  }
+  .embed-frame-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  .hindi-item {
+    cursor: pointer;
+  }
+  .hindi-item.playing {
+    border-color: var(--accent);
+    background: var(--glass-soft);
+    box-shadow: 0 8px 22px rgba(224,62,107,0.18);
+  }
+  .ext-pill.play-in {
+    border: none;
+    background: var(--accent-grad);
+    color: var(--accent-contrast);
+    cursor: pointer;
+    font-family: inherit;
+    padding: 6px 12px;
+  }
+  .ext-pill.play-in:hover {
+    transform: scale(1.04);
+  }
   .ext-pill.yt:hover {
     background: #e53935;
     color: #fff;
@@ -1422,10 +1509,11 @@
     <button class="chip" data-fx="hearts">💖 Hearts</button>
   </div>
   <div class="gate-fx-pick" style="margin-top:10px;" aria-label="Choose opening song">
+    <button class="chip" data-gate-yt="IJq0yyWug1k">💖 Tum Hi Ho</button>
+    <button class="chip" data-gate-yt="BddP6PYo2gs">✨ Kesariya</button>
+    <button class="chip" data-gate-yt="u2NAuswnTKs">🌙 Apna Bana Le</button>
     <button class="chip active" data-gate-track="yaman">🪔 Raag Yaman</button>
-    <button class="chip" data-gate-track="baarish">🌧️ Baarish</button>
     <button class="chip" data-gate-track="mohanam">🪈 Mohanam</button>
-    <button class="chip" data-gate-track="musicbox">❄️ Snow Waltz</button>
   </div>
 </section>
 
@@ -1611,6 +1699,26 @@
     </div>
 
     <div class="glass-card" style="padding: 22px;">
+      <!-- In-Page Song Player (plays RIGHT HERE without leaving link!) -->
+      <div class="embed-player" id="embedPlayer" aria-label="In-page song player">
+        <div class="embed-bar">
+          <div class="embed-bar-title" id="embedTitle">♪ Playing right here</div>
+          <div class="embed-bar-btns">
+            <button class="embed-ctrl" id="embedPrevBtn" type="button" title="Previous song">⏮</button>
+            <button class="embed-ctrl" id="embedNextBtn" type="button" title="Next song">⏭</button>
+            <button class="embed-ctrl" id="embedCompactBtn" type="button" title="Audio bar / Video">Mini</button>
+            <button class="embed-ctrl" id="embedCloseBtn" type="button" title="Close">✕</button>
+          </div>
+        </div>
+        <div class="embed-frame-wrap">
+          <iframe id="embedIframe"
+            title="Song player"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+
       <div class="music-top">
         <div class="play-row">
           <button class="play-circle" id="playPauseBtn" aria-label="Play or pause">
@@ -1642,7 +1750,7 @@
       <div class="hindi-shelf" aria-label="Best Soulful Hindi Songs">
         <div class="hindi-head">
           <h3 class="serif" data-i18n="hindiShelfTitle">💖 Soulful Hindi & Kannada Songs (1-Tap Listen)</h3>
-          <small data-i18n="hindiShelfSub">YouTube / Spotify ನಲ್ಲಿ ತಕ್ಷಣ ಕೇಳು!</small>
+          <small data-i18n="hindiShelfSub">ಲಿಂಕ್ ಇಂದ ಆಚೆ ಹೋಗಲ್ಲ — ಇಲ್ಲಿಯೇ ಪೂರ್ತಿ ಹಾಡು play ಆಗುತ್ತೆ!</small>
         </div>
         <div class="playlist-tabs" id="playlistTabs" role="tablist" aria-label="Filter songs">
           <button class="chip active" data-pl-tab="all" role="tab">✨ All (14)</button>
@@ -1793,8 +1901,8 @@
     },
     uploadHint: { kn: 'ನಿನ್ನ favorite Hindi / Kannada MP3 ಹಾಡು ಇದೆಯಾ?', en: 'Have your own favorite Hindi MP3?', both: 'ನಿನ್ನ favorite Hindi / Kannada MP3 ಇದೆಯಾ?' },
     uploadSongBtn: { kn: 'ನಿನ್ನದೇ ಹಾಡು ಹಾಕು', en: 'Upload Song', both: 'ನಿನ್ನದೇ ಹಾಡು ಹಾಕು' },
-    hindiShelfTitle: { kn: '💖 Soulful Hindi & Kannada Songs (1-Tap)', en: '💖 Soulful Hindi & Kannada Songs (1-Tap)', both: '💖 Soulful Hindi & Kannada Songs (1-Tap)' },
-    hindiShelfSub: { kn: 'YouTube / Spotify ನಲ್ಲಿ ತಕ್ಷಣ ಕೇಳು!', en: 'Tap YT or Spotify to play the full vocal song!', both: 'YouTube / Spotify ನಲ್ಲಿ ತಕ್ಷಣ ಕೇಳು!' },
+    hindiShelfTitle: { kn: '💖 Soulful Hindi & Kannada Songs (ಇಲ್ಲಿಯೇ ಕೇಳು!)', en: '💖 Soulful Hindi & Kannada Songs (Play Inside Page)', both: '💖 Soulful Hindi & Kannada Songs (ಇಲ್ಲಿಯೇ Play!)' },
+    hindiShelfSub: { kn: 'ಲಿಂಕ್ ಇಂದ ಆಚೆ ಹೋಗಲ್ಲ — ಇಲ್ಲಿಯೇ ಪೂರ್ತಿ ಹಾಡು play ಆಗುತ್ತೆ!', en: 'Plays right inside this page — no leaving the link!', both: 'ಲಿಂಕ್ ಇಂದ ಆಚೆ ಹೋಗಲ್ಲ — plays right here!' },
     choiceEyebrow: { kn: 'ಆಯ್ಕೆ ನಿನಗೇ ಬಿಟ್ಟಿದ್ದೇನೆ', en: 'Your Choice, Always', both: 'ಆಯ್ಕೆ ನಿನಗೇ ಬಿಟ್ಟಿದ್ದೇನೆ • Your Choice' },
     choiceTitle: { kn: 'ನಮ್ಮ ಮುಂದಿನ ಕ್ಷಣ ಹೇಗಿರಲಿ?', en: 'Plan Our Next Magical Moment', both: 'ನಮ್ಮ ಮುಂದಿನ ಕ್ಷಣ ಹೇಗಿರಲಿ?' },
     choiceDesc: { kn: 'ಇಲ್ಲಿ ಎಲ್ಲವೂ ನಿನ್ನ ಇಷ್ಟ — ಆರಿಸಿದ ತಕ್ಷಣ ನಿನ್ನ ಫೋಟೋ ಸಮೇತ ವಚನ ಪತ್ರ ready ಆಗುತ್ತದೆ!', en: 'Pick what your heart loves — download a keepsake card with your photo!', both: 'ಆರಿಸು — download card with your photo included!' },
@@ -1872,24 +1980,28 @@
   let playlistFilter = 'all';
 
   const HINDI_SONGS = [
-    { title: 'Tum Hi Ho', artist: 'Arijit Singh • Aashiqui 2', q: 'Tum Hi Ho Aashiqui 2 Arijit Singh' },
-    { title: 'Agar Tum Saath Ho', artist: 'Alka Yagnik, Arijit • Tamasha', q: 'Agar Tum Saath Ho Tamasha' },
-    { title: 'Kesariya', artist: 'Arijit Singh • Brahmāstra', q: 'Kesariya Brahmastra Arijit Singh' },
-    { title: 'Raataan Lambiyan', artist: 'Jubin Nautiyal, Asees • Shershaah', q: 'Raataan Lambiyan Shershaah' },
-    { title: 'Apna Bana Le', artist: 'Arijit Singh • Bhediya', q: 'Apna Bana Le Bhediya Arijit Singh' },
-    { title: 'Tera Ban Jaunga', artist: 'Akhil Sachdeva, Tulsi • Kabir Singh', q: 'Tera Ban Jaunga Kabir Singh' },
-    { title: 'Shayad', artist: 'Arijit Singh • Love Aaj Kal', q: 'Shayad Love Aaj Kal Arijit Singh' },
-    { title: 'Pee Loon', artist: 'Mohit Chauhan • OUATIM', q: 'Pee Loon Mohit Chauhan' },
-    { title: 'Tujh Mein Rab Dikhta Hai', artist: 'Roop Kumar • RNBDJ', q: 'Tujh Mein Rab Dikhta Hai' },
-    { title: 'Hawayein', artist: 'Arijit Singh • Jab Harry Met Sejal', q: 'Hawayein Arijit Singh' }
+    { vid: 'IJq0yyWug1k', title: 'Tum Hi Ho', artist: 'Arijit Singh • Aashiqui 2' },
+    { vid: 'sK7riqg2mr4', title: 'Agar Tum Saath Ho', artist: 'Alka Yagnik, Arijit • Tamasha' },
+    { vid: 'BddP6PYo2gs', title: 'Kesariya', artist: 'Arijit Singh • Brahmāstra' },
+    { vid: 'gvyUuxdRdR4', title: 'Raataan Lambiyan', artist: 'Jubin Nautiyal, Asees • Shershaah' },
+    { vid: 'u2NAuswnTKs', title: 'Apna Bana Le', artist: 'Arijit Singh • Bhediya' },
+    { vid: 'Qdz5n1Xe5Qo', title: 'Tera Ban Jaunga', artist: 'Akhil Sachdeva, Tulsi • Kabir Singh' },
+    { vid: 'MJyKN-8UncM', title: 'Shayad', artist: 'Arijit Singh • Love Aaj Kal' },
+    { vid: 'D8XFTglfSMg', title: 'Pee Loon', artist: 'Mohit Chauhan • OUATIM' },
+    { vid: 'qoq8B8ThgEM', title: 'Tujh Mein Rab Dikhta Hai', artist: 'Roop Kumar • RNBDJ' },
+    { vid: 'cYOB941gyXI', title: 'Hawayein', artist: 'Arijit Singh • Jab Harry Met Sejal' }
   ];
 
   const KANNADA_SONGS = [
-    { title: 'Anisuthide Yaako Indu', artist: 'Sonu Nigam • Mungaru Male', q: 'Anisuthide Yaako Indu Mungaru Male' },
-    { title: 'Mungaru Maleye', artist: 'Sonu Nigam • Mungaru Male', q: 'Mungaru Maleye Sonu Nigam' },
-    { title: 'Ninnindale', artist: 'Sonu Nigam • Milana', q: 'Ninnindale Milana Sonu Nigam' },
-    { title: 'Neene Neene', artist: 'Kunal, Shreya Ghoshal • Akash', q: 'Neene Neene Akash Kannada song' }
+    { vid: 'nlsLKA6hlVQ', title: 'Anisuthide Yaako Indu', artist: 'Sonu Nigam • Mungaru Male' },
+    { vid: 'eUaoU3LcaWw', title: 'Mungaru Maleye', artist: 'Sonu Nigam • Mungaru Male' },
+    { vid: '-xmRjO2G05c', title: 'Ninnindale', artist: 'Sonu Nigam • Milana' },
+    { vid: 'FCAfwX5Tw9w', title: 'Neene Neene', artist: 'Kunal Ganjawala • Akash' }
   ];
+
+  const ALL_REAL_SONGS = [...HINDI_SONGS.map(s => ({ ...s, badge: '💖', lang: 'hi' })), ...KANNADA_SONGS.map(s => ({ ...s, badge: '🌺', lang: 'kn' }))];
+  let activeEmbedVid = '';
+  let pendingGateVid = '';
 
   /* ══════════════════════════════════════════════
      2. STATE & PERSISTENCE
@@ -2182,6 +2294,13 @@
     },
 
     start() {
+      if (activeEmbedVid) {
+        const f = document.getElementById('embedIframe');
+        const b = document.getElementById('embedPlayer');
+        if (f) f.src = '';
+        if (b) b.classList.remove('show');
+        activeEmbedVid = '';
+      }
       this.init(); if (!this.ctx) return;
       if (this.ctx.state === 'suspended') this.ctx.resume();
       if (state.trackId === 'custom' && customAudioEl) {
@@ -2620,9 +2739,42 @@
   }
 
   function getTrackName(id) {
+    if (activeEmbedVid) {
+      const s = ALL_REAL_SONGS.find(x => x.vid === activeEmbedVid);
+      if (s) return `${s.title} (${s.lang === 'kn' ? 'Kannada' : 'Hindi'})`;
+    }
     if (id === 'custom') return customAudioName || 'Your Chosen Song';
     const tr = TRACKS.find(x => x.id === id) || TRACKS[0];
     return tr.title;
+  }
+
+  function playRealSongInPage(vid, scrollToPlayer = false) {
+    const song = ALL_REAL_SONGS.find(x => x.vid === vid) || ALL_REAL_SONGS[0];
+    if (!song) return;
+    audio.pause();
+    activeEmbedVid = song.vid;
+    const box = document.getElementById('embedPlayer');
+    const frame = document.getElementById('embedIframe');
+    const title = document.getElementById('embedTitle');
+    frame.src = `https://www.youtube.com/embed/${song.vid}?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1`;
+    title.textContent = `${song.badge} ${song.title} — ${song.artist}`;
+    box.classList.add('show');
+    renderTracks();
+    updateTicket();
+    if (scrollToPlayer) {
+      document.getElementById('musicSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    showToast(`Playing inside page: ${song.title} ♪`);
+  }
+
+  function closeEmbedPlayer() {
+    activeEmbedVid = '';
+    const box = document.getElementById('embedPlayer');
+    const frame = document.getElementById('embedIframe');
+    if (frame) frame.src = '';
+    if (box) box.classList.remove('show');
+    renderTracks();
+    updateTicket();
   }
 
   function renderTracks() {
@@ -2639,29 +2791,34 @@
       btn.classList.toggle('active', btn.dataset.gateTrack === state.trackId);
     });
 
+    document.querySelectorAll('[data-gate-yt]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.gateYt === (activeEmbedVid || pendingGateVid));
+    });
+
     const hList = document.getElementById('hindiList');
     if (hList) {
       const items = playlistFilter === 'hi'
-        ? HINDI_SONGS.map(s => ({ ...s, badge: '💖' }))
+        ? ALL_REAL_SONGS.filter(s => s.lang === 'hi')
         : playlistFilter === 'kn'
-          ? KANNADA_SONGS.map(s => ({ ...s, badge: '🌺' }))
-          : [...HINDI_SONGS.map(s => ({ ...s, badge: '💖' })), ...KANNADA_SONGS.map(s => ({ ...s, badge: '🌺' }))];
+          ? ALL_REAL_SONGS.filter(s => s.lang === 'kn')
+          : ALL_REAL_SONGS;
       hList.innerHTML = items.map(song => {
-        const q = encodeURIComponent(song.q);
+        const isPlay = activeEmbedVid === song.vid;
         return `
-          <div class="hindi-item">
+          <div class="hindi-item ${isPlay ? 'playing' : ''}" data-play-vid="${song.vid}" role="button" tabindex="0">
             <div class="hindi-meta">
               <strong>${song.badge} ${song.title}</strong>
               <small>${song.artist}</small>
             </div>
             <div class="hindi-actions">
-              <a class="ext-pill yt" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener noreferrer">YT ▶</a>
-              <a class="ext-pill sp" href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener noreferrer">Spotify</a>
+              <button class="ext-pill play-in" type="button">${isPlay ? '♪ Playing' : '▶ Play'}</button>
             </div>
           </div>
         `;
       }).join('');
-      hList.querySelectorAll('a').forEach(a => a.addEventListener('click', () => audio.pause()));
+      hList.querySelectorAll('[data-play-vid]').forEach(row => {
+        row.addEventListener('click', () => playRealSongInPage(row.dataset.playVid, true));
+      });
     }
     updatePlayerUI();
   }
@@ -2763,8 +2920,14 @@
     spawnBurst(window.innerWidth / 2, window.innerHeight * 0.45, 42);
     setTimeout(() => spawnBurst(window.innerWidth * 0.3, window.innerHeight * 0.35, 26), 160);
     setTimeout(() => spawnBurst(window.innerWidth * 0.7, window.innerHeight * 0.35, 26), 240);
-    audio.start();
     audio.chime();
+    if (pendingGateVid) {
+      const vidToPlay = pendingGateVid;
+      pendingGateVid = '';
+      playRealSongInPage(vidToPlay, false);
+    } else {
+      audio.start();
+    }
     setTimeout(() => {
       document.getElementById('gateScreen').classList.add('unlocked');
       document.getElementById('mainPage').classList.add('visible');
@@ -2821,9 +2984,40 @@
   });
   document.querySelectorAll('[data-gate-track]').forEach(btn => {
     btn.addEventListener('click', () => {
+      pendingGateVid = '';
       audio.select(btn.dataset.gateTrack, true);
       showToast(`Selected: ${getTrackName(btn.dataset.gateTrack)} ♪`);
     });
+  });
+  document.querySelectorAll('[data-gate-yt]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      pendingGateVid = btn.dataset.gateYt;
+      audio.pause();
+      document.querySelectorAll('[data-gate-track]').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('[data-gate-yt]').forEach(b => b.classList.toggle('active', b === btn));
+      const s = ALL_REAL_SONGS.find(x => x.vid === pendingGateVid);
+      showToast(`Ready to play inside: ${s ? s.title : 'Song'} ♪`);
+    });
+  });
+
+  document.getElementById('embedCloseBtn').addEventListener('click', () => {
+    closeEmbedPlayer();
+    showToast('Closed player — tap any song anytime ♪');
+  });
+  document.getElementById('embedCompactBtn').addEventListener('click', (e) => {
+    const box = document.getElementById('embedPlayer');
+    box.classList.toggle('compact');
+    e.currentTarget.textContent = box.classList.contains('compact') ? 'Video' : 'Mini';
+  });
+  document.getElementById('embedPrevBtn').addEventListener('click', () => {
+    const idx = Math.max(0, ALL_REAL_SONGS.findIndex(x => x.vid === activeEmbedVid));
+    const prev = ALL_REAL_SONGS[(idx - 1 + ALL_REAL_SONGS.length) % ALL_REAL_SONGS.length];
+    playRealSongInPage(prev.vid, false);
+  });
+  document.getElementById('embedNextBtn').addEventListener('click', () => {
+    const idx = Math.max(0, ALL_REAL_SONGS.findIndex(x => x.vid === activeEmbedVid));
+    const next = ALL_REAL_SONGS[(idx + 1) % ALL_REAL_SONGS.length];
+    playRealSongInPage(next.vid, false);
   });
   document.querySelectorAll('[data-pl-tab]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -2970,6 +3164,12 @@
   document.getElementById('playPauseBtn').addEventListener('click', () => audio.toggle());
   document.getElementById('miniPlayBtn').addEventListener('click', () => audio.toggle());
   document.getElementById('miniNextBtn').addEventListener('click', () => {
+    if (activeEmbedVid) {
+      const idx = Math.max(0, ALL_REAL_SONGS.findIndex(x => x.vid === activeEmbedVid));
+      const next = ALL_REAL_SONGS[(idx + 1) % ALL_REAL_SONGS.length];
+      playRealSongInPage(next.vid, false);
+      return;
+    }
     const ids = TRACKS.map(t => t.id); if (customAudioEl) ids.push('custom');
     const next = ids[(ids.indexOf(state.trackId) + 1) % ids.length];
     audio.select(next, true); showToast(`Playing: ${getTrackName(next)} ♪`);
